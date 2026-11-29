@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>EcoChain｜生態鏈養成遊戲</title>
 <meta name="theme-color" content="#14302a">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><defs><linearGradient id='g' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='%232f9a68'/><stop offset='1' stop-color='%231d6b48'/></linearGradient></defs><rect width='32' height='32' rx='8' fill='url(%23g)'/><path d='M24.5 6.5C13.5 6.8 7.8 12.6 8 19.6c0 1.5.3 2.9.9 4.1 1.8-7.4 7.2-11 12.3-12.6-5 3.1-9 7.6-11.3 13.4 1.4 1 3.3 1.6 5.4 1.5 7.1-.3 10.1-7 9.2-19.5z' fill='%23eaf7ef'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
@@ -137,12 +138,8 @@ button{cursor:pointer}
   color:#fff;white-space:nowrap;
   display:flex;align-items:center;gap:8px;
 }
-.logo-mark{
-  width:30px;height:30px;border-radius:10px;
-  display:grid;place-items:center;font-size:17px;
-  background:linear-gradient(160deg,#2f9a68,#1d6b48);
-  box-shadow:inset 0 -2px 0 rgba(0,0,0,.18);
-}
+.logo-mark{width:32px;height:32px;display:block;flex-shrink:0}
+.logo-mark svg{width:100%;height:100%;display:block}
 .coin-block{
   display:flex;align-items:center;gap:10px;
   padding:6px 14px 6px 8px;
@@ -496,6 +493,8 @@ html[data-theme="dark"] .cell.pc{background:linear-gradient(160deg,#18445a,#1234
 :is(.modal,#saveModal,#loadModal,#savePromptModal) :is([style*="font-size:8"],[style*="font-size:9"]){font-size:11.5px!important}
 :is(.modal,#saveModal,#loadModal,#savePromptModal) [style*="font-size:10"]{font-size:12.5px!important}
 :is(.modal,#saveModal,#loadModal,#savePromptModal) [style*="font-size:11px"]{font-size:13px!important}
+:is(.modal,#saveModal,#loadModal,#savePromptModal) [style*="font-size:12px"]{font-size:14px!important}
+:is(.modal,#saveModal,#loadModal,#savePromptModal) [style*="font-size:13px"]{font-size:15px!important}
 
 .action-btn{
   display:block;width:100%;padding:10px;border-radius:12px;
@@ -524,6 +523,16 @@ html[data-theme="dark"] .cell.pc{background:linear-gradient(160deg,#18445a,#1234
 #saveModal,#loadModal,#savePromptModal{background:rgba(10,22,18,.5)!important;backdrop-filter:blur(6px)}
 #saveModal>div,#loadModal>div{width:min(520px,calc(100vw - 32px))!important;max-width:none!important}
 #savePromptModal>div{width:min(440px,calc(100vw - 32px))!important;max-width:none!important}
+#encycModal>.modal{width:min(860px,calc(100vw - 32px));max-width:none!important;max-height:88vh!important}
+#marketModal>.modal,#leaderboardModal>.modal{width:min(600px,calc(100vw - 32px));max-width:none!important;max-height:88vh!important}
+#encycContent{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:10px}
+#encycContent>div{margin:0!important;background:var(--surface2)!important;border:1px solid var(--border)!important;border-radius:14px!important;padding:12px!important}
+#encycContent>div:not([style*="border"]){grid-column:1/-1;background:none!important;border:none!important;padding:0!important}
+#marketContent>div{padding:12px 14px!important;border-radius:14px!important;border-width:1px!important;margin-bottom:8px!important}
+#marketContent>div>span:first-child{font-size:30px!important;width:40px;text-align:center}
+#marketModal button[data-mid]{font-size:13px!important;padding:7px 14px!important;border-radius:10px!important}
+#leaderboardContent table{width:100%;font-size:14px}
+#leaderboardContent td,#leaderboardContent th{padding:10px 8px!important}
 :is(#saveModal,#loadModal,#savePromptModal) button{white-space:nowrap;flex-shrink:0}
 .wide-modal{max-width:760px;max-height:86vh;overflow-y:auto}
 .modal-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
@@ -623,7 +632,7 @@ html[data-theme="dark"] .cell.pc{background:linear-gradient(160deg,#18445a,#1234
   body{font-size:14px}
   .topbar{padding:10px 12px;gap:10px}
   .logo{font-size:18px}
-  .logo-mark{width:26px;height:26px;font-size:15px}
+  .logo-mark{width:28px;height:28px}
   .coin-block{margin-left:auto;padding:4px 12px 4px 6px}
   .coin-val{font-size:18px}
   .season-badge{order:4}
@@ -672,7 +681,7 @@ html[data-theme="dark"] .cell.pc{background:linear-gradient(160deg,#18445a,#1234
 <!-- HEADER -->
 <header class="topbar">
   <div class="logo">
-    <span class="logo-mark" aria-hidden="true">🌿</span>
+    <span class="logo-mark" aria-hidden="true"><svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><defs><linearGradient id='lg' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#2f9a68'/><stop offset='1' stop-color='#1d6b48'/></linearGradient></defs><rect width='32' height='32' rx='8' fill='url(#lg)'/><path d='M24.5 6.5C13.5 6.8 7.8 12.6 8 19.6c0 1.5.3 2.9.9 4.1 1.8-7.4 7.2-11 12.3-12.6-5 3.1-9 7.6-11.3 13.4 1.4 1 3.3 1.6 5.4 1.5 7.1-.3 10.1-7 9.2-19.5z' fill='#eaf7ef'/></svg></span>
     EcoChain
   </div>
 
