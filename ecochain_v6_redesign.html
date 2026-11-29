@@ -522,6 +522,9 @@ html[data-theme="dark"] .cell.pc{background:linear-gradient(160deg,#18445a,#1234
   box-shadow:0 24px 64px -24px rgba(0,0,0,.45)!important;
 }
 #saveModal,#loadModal,#savePromptModal{background:rgba(10,22,18,.5)!important;backdrop-filter:blur(6px)}
+#saveModal>div,#loadModal>div{width:min(520px,calc(100vw - 32px))!important;max-width:none!important}
+#savePromptModal>div{width:min(440px,calc(100vw - 32px))!important;max-width:none!important}
+:is(#saveModal,#loadModal,#savePromptModal) button{white-space:nowrap;flex-shrink:0}
 .wide-modal{max-width:760px;max-height:86vh;overflow-y:auto}
 .modal-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
 .modal-close{
