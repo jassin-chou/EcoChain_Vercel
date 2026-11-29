@@ -1,0 +1,47 @@
+﻿# ── Secrets / local-only credentials ─────────────────────
+.env
+.env.*
+!.env.example
+serviceAccountKey.json
+serviceAccountKey*.json
+serviceAccountKey.zip
+serviceAccountKey*.zip
+*serviceAccount*.json
+*serviceAccount*.zip
+firebase-adminsdk*.json
+google-credentials*.json
+gcp-credentials*.json
+
+# ── Local archives ───────────────────────────────────────
+*.zip
+
+# ── Python ───────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+venv/
+venv311/
+.venv/
+env/
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# ── Model weights（只 commit 線上推論需要的兩個）────────
+*.pt
+*.pth
+!species2vec.pt
+!models/ecochain_gnn.pt
+
+# ── Vercel ───────────────────────────────────────────────
+.vercel/
+
+# ── Editor / OS ──────────────────────────────────────────
+.DS_Store
+.idea/
+.vscode/
+*.swp
+Thumbs.db
