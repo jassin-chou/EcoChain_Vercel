@@ -3,892 +3,688 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>🌿 EcoChain — 生態鏈養成遊戲</title>
+<title>EcoChain｜生態鏈養成遊戲</title>
+<meta name="theme-color" content="#14302a">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<script>try{if(localStorage.getItem("ecochain_theme")==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(e){}</script>
 <style>
+/* ═══════════════════════════════════════════════════════════════
+   EcoChain UI — "garden plot" design system
+   ─ Board is the hero: tiles read like planted plots, tinted by season
+   ─ Left = spend (shop, upgrades) · Center = plot · Right = observe
+   ─ Pine ink + leaf green on a cool sage field; pollen gold for coins
+═══════════════════════════════════════════════════════════════ */
 *{box-sizing:border-box;margin:0;padding:0}
 :root{
-  /* ── Core palette: warm slate + cream + teal accent ── */
-  --bg:       #f4f2ee;
-  --surface:  #ffffff;
-  --surface2: #faf9f7;
-  --border:   #e4e0d8;
-  --border2:  #d5d0c8;
+  --bg:#eef2ea;
+  --surface:#ffffff;
+  --surface2:#f5f8f2;
+  --border:#dce4d5;
+  --border2:#c5d1bc;
 
-  /* text */
-  --text:     #1e1c1a;
-  --text2:    #5c5752;
-  --text3:    #9a948d;
+  --text:#172a22;
+  --text2:#475a50;
+  --text3:#7d8c83;
 
-  /* accent: teal */
-  --accent:   #1a7f6e;
-  --accent2:  #25a08c;
-  --accentbg: #e8f5f2;
-  --accentbg2:#d0ede8;
+  --accent:#237a52;
+  --accent2:#2f9a68;
+  --accentbg:#e3f1e7;
+  --accentbg2:#c6e4cf;
 
-  /* gold / coin */
-  --gold:     #b45309;
-  --goldbg:   #fef3c7;
-  --goldbr:   #fde68a;
+  --gold:#946000;
+  --goldbg:#fff4d6;
+  --goldbr:#f1d38a;
+  --coin:#f2b93b;
 
-  /* status */
-  --good:     #059669;
-  --goodbg:   #d1fae5;
-  --warn:     #d97706;
-  --warnbg:   #fef3c7;
-  --bad:      #dc2626;
-  --badbg:    #fee2e2;
-  --info:     #2563eb;
-  --infobg:   #dbeafe;
+  --good:#1f7a4d;  --goodbg:#dcf1e3;
+  --warn:#a86a0c;  --warnbg:#fdf0d5;
+  --bad:#b23845;   --badbg:#fbe3e5;
+  --info:#2a6aa3;  --infobg:#e1edf8;
+  --sky:#2a86b8;   --skybg:#e2f2fb;
 
-  /* sky */
-  --sky:      #0891b2;
-  --skybg:    #e0f7ff;
+  --pine:#14302a;
+  --pine2:#1d4038;
+  --on-pine:#e9f2ec;
+  --on-pine2:rgba(233,242,236,.66);
 
-  --radius:   14px;
-  --radius-sm: 9px;
-  --shadow:   0 1px 4px rgba(0,0,0,.06), 0 4px 16px rgba(0,0,0,.06);
-  --shadow-sm:0 1px 3px rgba(0,0,0,.08);
-  --season-bg:#f4f2ee;
-  --season-cell:#f4f2ee;
-  --season-cell2:#faf9f7;
-  --season-border:#e4e0d8;
+  --edge-pred:#c2414b;
+  --edge-poll:#d9971c;
+  --edge-sym:#3c9a5f;
+
+  --radius:16px;
+  --radius-sm:10px;
+  --shadow:0 1px 2px rgba(20,48,42,.06),0 8px 24px -12px rgba(20,48,42,.18);
+  --shadow-sm:0 1px 2px rgba(20,48,42,.07);
+  --focus:0 0 0 3px rgba(47,154,104,.35);
+
+  --season-bg:#eff8ee;
+  --season-cell:#e3f5de;
+  --season-cell2:#f6fbf3;
+  --season-border:#b7ddb0;
   --season-accent:#1a7f6e;
-  --season-soft:#e8f5f2;
+  --season-soft:#dff3e4;
+
+  --font:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
+  --font-num:"Bricolage Grotesque","Noto Sans TC",system-ui,sans-serif;
+  --header-h:64px;
+}
+html[data-theme="dark"]{
+  --bg:#101a16;
+  --surface:#17231e;
+  --surface2:#1d2b25;
+  --border:#2a3a33;
+  --border2:#3a4d44;
+  --text:#e6efe9;
+  --text2:#a8b8ae;
+  --text3:#74867b;
+  --accent:#4cc48a;
+  --accent2:#5fd39a;
+  --accentbg:#1b3a2c;
+  --accentbg2:#245038;
+  --gold:#f2c35b;
+  --goldbg:#3a2f14;
+  --goldbr:#6b5521;
+  --good:#5fd39a;  --goodbg:#183a29;
+  --warn:#f0b450;  --warnbg:#3a2e16;
+  --bad:#f07882;   --badbg:#3d1d22;
+  --info:#7db6ea;  --infobg:#17304a;
+  --sky:#6cc3ec;   --skybg:#163647;
+  --pine:#0b1411;
+  --pine2:#16241f;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 10px 28px -14px rgba(0,0,0,.6);
+  --shadow-sm:0 1px 2px rgba(0,0,0,.35);
+  color-scheme:dark;
 }
 
+html,body{background:var(--bg)}
+html[data-theme="dark"] .board-col{background:linear-gradient(180deg,color-mix(in srgb,var(--season-accent) 14%,var(--bg)),var(--bg) 70%)}
+html[data-theme="dark"] .sel-bar,
+html[data-theme="dark"] .up-buy.can,
+html[data-theme="dark"] .mbtn-ok,
+html[data-theme="dark"] .action-btn{color:#08130e}
+html[data-theme="dark"] .season-mult{color:color-mix(in srgb,var(--season-accent) 55%,#ffffff)}
+html[data-theme="dark"] .ev-good,html[data-theme="dark"] .ev-bad,html[data-theme="dark"] .ev-info{border-color:transparent}
 body{
-  font-family:sans-serif;
-  background:var(--bg);
+  font-family:var(--font);
+  font-size:14px;line-height:1.55;
   color:var(--text);
   min-height:100vh;
   overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+button,input,select,textarea{font-family:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:none;box-shadow:var(--focus);border-radius:8px}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
 
-/* ══════════════════════════════════════════
-   TOPBAR — slim, full width, dark slate
-══════════════════════════════════════════ */
+/* ═══════════ HEADER ═══════════ */
 .topbar{
   position:sticky;top:0;z-index:100;
-  display:flex;align-items:center;gap:12px;
-  background:#1e1c1a;
-  color:#fff;
-  padding:0 20px;
-  height:52px;
-  border-bottom:1px solid rgba(255,255,255,.08);
+  display:flex;align-items:center;gap:20px;
+  min-height:var(--header-h);
+  padding:10px 24px;
+  background:var(--pine);
+  color:var(--on-pine);
+  box-shadow:0 1px 0 rgba(255,255,255,.04),0 6px 18px -12px rgba(0,0,0,.5);
 }
 .logo{
-  font-family:'Sora',sans-serif;
-  font-size:16px;font-weight:800;
-  color:#fff;letter-spacing:-.3px;
-  white-space:nowrap;
-  display:flex;align-items:center;gap:6px;
+  font-family:var(--font-num);
+  font-size:21px;font-weight:800;letter-spacing:-.02em;
+  color:#fff;white-space:nowrap;
+  display:flex;align-items:center;gap:8px;
 }
-.logo-dot{
-  width:8px;height:8px;border-radius:50%;
-  background:var(--accent2);
-  box-shadow:0 0 8px var(--accent2);
-  animation:pulse 2s ease infinite;
+.logo-mark{
+  width:30px;height:30px;border-radius:10px;
+  display:grid;place-items:center;font-size:17px;
+  background:linear-gradient(160deg,#2f9a68,#1d6b48);
+  box-shadow:inset 0 -2px 0 rgba(0,0,0,.18);
 }
-@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
-
 .coin-block{
-  display:flex;align-items:center;gap:6px;
-  background:rgba(255,255,255,.08);
-  border:1px solid rgba(255,255,255,.12);
-  border-radius:8px;
-  padding:4px 10px;
+  display:flex;align-items:center;gap:10px;
+  padding:6px 14px 6px 8px;
+  border-radius:999px;
+  background:rgba(242,185,59,.12);
+  border:1px solid rgba(242,185,59,.32);
   white-space:nowrap;
 }
-.coin-val{font-family:'Sora',sans-serif;font-size:16px;font-weight:800;color:#fbbf24;}
-.gps-val{font-size:10px;color:rgba(255,255,255,.55);font-weight:600;}
+.coin-ico{
+  width:28px;height:28px;border-radius:50%;
+  display:grid;place-items:center;font-size:16px;
+  background:rgba(242,185,59,.2);
+}
+.coin-val{font-family:var(--font-num);font-size:20px;font-weight:800;color:var(--coin);line-height:1;font-variant-numeric:tabular-nums}
+.gps-val{font-size:11.5px;color:var(--on-pine2);font-weight:500;line-height:1.2;margin-top:2px}
 
-.eco-wrap{flex:1;min-width:170px;max-width:270px;}
-.eco-lbl{font-size:10px;font-weight:600;color:rgba(255,255,255,.55);margin-bottom:4px;display:flex;justify-content:space-between;align-items:center;gap:8px;}
-.eco-lbl strong{color:#fff;font-weight:700;}
-.eco-title{display:flex;align-items:center;gap:5px;min-width:0;}
+.eco-wrap{flex:1 1 220px;min-width:200px;max-width:360px}
+.eco-lbl{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:6px;font-size:12px;color:var(--on-pine2)}
+.eco-lbl strong{font-family:var(--font-num);font-size:16px;font-weight:800;color:#fff;font-variant-numeric:tabular-nums}
+.eco-lbl strong small{font-size:11px;font-weight:600;color:var(--on-pine2)}
+.eco-title{display:flex;align-items:center;gap:6px}
 .eco-info-btn{
-  width:18px;height:18px;border-radius:6px;
-  border:1px solid rgba(255,255,255,.18);
-  background:rgba(255,255,255,.08);
-  color:rgba(255,255,255,.78);
-  cursor:pointer;
-  display:inline-flex;align-items:center;justify-content:center;
-  font-size:11px;font-weight:800;line-height:1;
+  width:20px;height:20px;border-radius:50%;
+  border:1px solid rgba(255,255,255,.22);background:transparent;
+  color:var(--on-pine2);font-size:11px;font-weight:700;line-height:1;
+  display:inline-grid;place-items:center;
 }
-.eco-info-btn:hover{background:rgba(255,255,255,.16);color:#fff;}
-.eco-mini{
-  margin-top:3px;
-  display:flex;align-items:center;gap:4px;
-  font-size:8.5px;color:rgba(255,255,255,.46);
-  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
-}
-.eco-mini span{overflow:hidden;text-overflow:ellipsis;}
-.eco-track{height:6px;background:rgba(255,255,255,.12);border-radius:99px;overflow:hidden;}
-.eco-fill{height:100%;border-radius:99px;transition:width .7s,background .5s;}
+.eco-info-btn:hover{background:rgba(255,255,255,.12);color:#fff}
+.eco-track{height:8px;background:rgba(255,255,255,.12);border-radius:99px;overflow:hidden}
+.eco-fill{height:100%;border-radius:99px;transition:width .7s cubic-bezier(.2,.8,.2,1),background .5s}
+.eco-mini{margin-top:5px;font-size:11px;color:var(--on-pine2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
 .season-badge{
-  font-size:11px;font-weight:700;
-  padding:3px 10px;border-radius:6px;
-  white-space:nowrap;
-  background:rgba(255,255,255,.1);
-  border:1px solid rgba(255,255,255,.15);
+  font-size:12.5px;font-weight:700;white-space:nowrap;
+  padding:6px 12px;border-radius:999px;border:1px solid;
 }
 
-.top-btns{display:flex;gap:4px;flex-wrap:wrap;}
+.top-right{display:flex;align-items:center;gap:14px;margin-left:auto}
+.top-btns{display:flex;align-items:center;gap:4px}
+.tb-sep{width:1px;height:22px;background:rgba(255,255,255,.14);margin:0 6px}
 .tbtn{
-  font-size:10px;font-weight:700;
-  padding:4px 10px;border-radius:7px;
-  border:1px solid rgba(255,255,255,.15);
-  background:rgba(255,255,255,.08);
-  color:rgba(255,255,255,.8);
-  cursor:pointer;font-family:sans-serif;
-  transition:all .15s;white-space:nowrap;
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:13px;font-weight:500;white-space:nowrap;
+  padding:7px 11px;border-radius:10px;
+  border:1px solid transparent;background:transparent;
+  color:var(--on-pine);
+  transition:background .15s,border-color .15s;
 }
-.tbtn:hover{background:rgba(255,255,255,.16);color:#fff;}
-.tbtn.danger{border-color:rgba(239,68,68,.4);color:rgba(239,68,68,.8);}
-.tbtn.danger:hover{background:rgba(239,68,68,.15);color:#ef4444;}
-.tbtn.gold{border-color:rgba(251,191,36,.3);color:#fbbf24;}
-.tbtn.gold:hover{background:rgba(251,191,36,.15);}
+.tbtn:hover{background:rgba(255,255,255,.1)}
+.tbtn.gold{color:var(--coin)}
+.tbtn.danger{color:#f3a1a8}
+.tbtn.danger:hover{background:rgba(240,120,130,.14)}
+.tbtn.primary{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.16)}
+.tbtn.primary:hover{background:rgba(255,255,255,.18)}
 
-#apiStatus{font-size:9px;font-weight:700;white-space:nowrap;opacity:.7;}
+#apiStatus{
+  display:inline-flex;align-items:center;gap:7px;
+  font-size:12px;font-weight:500;white-space:nowrap;color:var(--on-pine2);
+}
+#apiStatus::before{content:"";width:8px;height:8px;border-radius:50%;background:#e0727c;box-shadow:0 0 0 3px rgba(224,114,124,.2)}
+#apiStatus.online::before{background:#5fd39a;box-shadow:0 0 0 3px rgba(95,211,154,.2)}
 
-/* ══════════════════════════════════════════
-   MAIN LAYOUT — full width, 3 col
-══════════════════════════════════════════ */
+/* ═══════════ LAYOUT ═══════════ */
 .wrap{
   display:grid;
-  grid-template-columns:280px minmax(0,1fr) 240px;
-  grid-template-rows:auto 1fr;
-  min-height:calc(100vh - 52px);
-  gap:0;
+  grid-template-columns:300px minmax(0,1fr) 400px;
+  height:calc(100vh - var(--header-h));
+  min-height:600px;
 }
-
-/* ── STATS BAR ── */
-.stats-bar{
-  grid-column:1/-1;
-  display:flex;gap:0;
-  background:var(--surface);
-  border-bottom:1px solid var(--border);
-  padding:0 20px;
-}
-.stat-item{
-  display:flex;align-items:center;gap:7px;
-  padding:10px 16px;
-  border-right:1px solid var(--border);
-  transition:background .15s;
-}
-.stat-item:last-child{border-right:none;}
-.stat-item:hover{background:var(--surface2);}
-.stat-num{font-family:'Sora',sans-serif;font-size:18px;font-weight:800;color:var(--text);}
-.stat-lbl{font-size:10px;color:var(--text3);font-weight:600;white-space:nowrap;}
-
-/* EVENT BAR */
-.event-bar{
-  grid-column:1/-1;
-  padding:8px 20px;font-size:12px;font-weight:600;
-  border-bottom:1px solid var(--border);
-  display:none;
-}
-.ev-good{background:#d1fae5;color:#065f46;}
-.ev-bad{background:#fee2e2;color:#991b1b;}
-.ev-info{background:#dbeafe;color:#1e40af;}
-.event-bar{
-  align-items:center;
-  gap:10px;
-}
-.event-msg{flex:1;line-height:1.45;min-width:0;}
-.event-info-btn{
-  width:24px;height:24px;border-radius:7px;
-  border:1px solid rgba(0,0,0,.08);
-  background:rgba(255,255,255,.42);
-  color:inherit;
-  font-size:13px;font-weight:800;
-  cursor:pointer;
-  display:inline-flex;align-items:center;justify-content:center;
-  flex-shrink:0;
-  opacity:.82;
-  transition:all .12s;
-}
-.event-info-btn:hover{
-  background:rgba(255,255,255,.72);
-  opacity:1;
-  transform:translateY(-1px);
-}
-.event-guide-modal{max-width:520px;max-height:85vh;overflow-y:auto;}
-.event-guide-intro{
-  font-size:10.5px;color:var(--text2);
-  line-height:1.65;
-  padding:9px 11px;
-  border-radius:var(--radius-sm);
-  background:var(--surface2);
-  border:1px solid var(--border);
-  margin-bottom:10px;
-}
-.event-guide-card{
-  display:grid;
-  grid-template-columns:28px 1fr;
-  gap:8px;
-  padding:8px 0;
-  border-bottom:1px solid var(--border);
-}
-.event-guide-card:last-child{border-bottom:none;}
-.event-guide-icon{font-size:20px;width:28px;text-align:center;line-height:1.3;}
-.event-guide-main{flex:1;min-width:0;}
-.event-guide-head{display:flex;align-items:center;gap:6px;margin-bottom:4px;flex-wrap:wrap;}
-.event-guide-name{font-size:12px;font-weight:800;color:var(--text);}
-.event-guide-pill{font-size:9px;font-weight:800;padding:1px 6px;border-radius:6px;border:1px solid;}
-.event-guide-meta{font-size:9px;color:var(--text3);margin-left:auto;white-space:nowrap;}
-.event-guide-effect{font-size:10.5px;color:var(--text);line-height:1.55;font-weight:700;}
-.event-guide-msg{font-size:9.5px;color:var(--text2);line-height:1.5;margin-top:3px;}
-.eco-score-modal{max-width:520px;max-height:85vh;overflow-y:auto;}
-.score-meter-row{display:grid;grid-template-columns:84px 1fr 40px;gap:8px;align-items:center;margin-bottom:7px;}
-.score-meter-name{font-size:10px;font-weight:700;color:var(--text2);}
-.score-meter-track{height:6px;background:var(--surface2);border-radius:99px;overflow:hidden;border:1px solid var(--border);}
-.score-meter-fill{height:100%;border-radius:99px;transition:width .4s;}
-.score-meter-val{font-size:10px;font-weight:900;text-align:right;color:var(--text2);}
-.score-calc{
-  margin-top:8px;
-  padding:8px 10px;
-  border:1px solid var(--border);
-  border-radius:var(--radius-sm);
-  background:var(--surface2);
-}
-.score-calc-title{font-size:10px;font-weight:900;color:var(--text);margin-bottom:6px;}
-.score-calc-row{
-  display:flex;justify-content:space-between;gap:10px;
-  font-size:9.5px;line-height:1.55;color:var(--text2);
-  padding:2px 0;
-}
-.score-calc-row b{font-weight:900;color:var(--text);}
-.score-calc-note{margin-top:6px;font-size:9px;line-height:1.5;color:var(--text3);}
-
-/* ══════════════════════════════════════════
-   LEFT SIDEBAR — Land Grid
-══════════════════════════════════════════ */
-.left-col{
-  background:var(--surface);
-  border-right:1px solid var(--border);
-  display:flex;flex-direction:column;
-  overflow:hidden;
-  min-width:0;
-}
-.col-head{
-  display:flex;align-items:center;justify-content:space-between;
-  padding:14px 16px 10px;
-  border-bottom:1px solid var(--border);
-  flex-shrink:0;
-}
-.col-title{
-  font-family:'Sora',sans-serif;
-  font-size:13px;font-weight:700;color:var(--text);
-  display:flex;align-items:center;gap:6px;
-}
-.col-title-sub{font-size:10px;color:var(--text3);font-weight:500;}
-.sel-hint{
-  font-size:10px;font-weight:600;
-  color:var(--accent);background:var(--accentbg);
-  padding:3px 9px;border-radius:6px;border:1px solid var(--accentbg2);
-}
-.sel-bar{
-  font-size:11px;font-weight:600;color:var(--accent);
-  background:var(--accentbg);padding:6px 12px;
-  border-bottom:1px solid var(--accentbg2);
-  display:none;flex-shrink:0;
-}
-
-.lgrid-wrap{
-  flex:1;overflow-y:auto;padding:12px;
-  background:linear-gradient(180deg,var(--season-bg),var(--surface));
-  transition:background .5s;
-}
-.lgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;}
-
-.cell{
-  aspect-ratio:1;border-radius:10px;
-  border:1.5px solid var(--season-border);
-  background:var(--season-cell2);
-  display:flex;flex-direction:column;align-items:center;justify-content:center;
-  cursor:pointer;transition:transform .12s,border-color .15s,box-shadow .15s,background .5s;
-  position:relative;overflow:visible;user-select:none;
-}
-.cell:hover{transform:scale(1.1);z-index:4;border-color:var(--season-accent);box-shadow:0 2px 8px rgba(26,127,110,.2);}
-.cell.ec{background:var(--season-cell);}
-.cell.ec:hover{background:var(--season-soft);}
-.cell.pc{background:linear-gradient(135deg,#c8eefb,#90d8ef);border-color:var(--sky)!important;}
-.cell.hl{border-color:#fbbf24!important;box-shadow:0 0 0 2px #fef3c7;}
-.cem{font-size:18px;line-height:1.1;}
-.cnm{font-size:6px;font-weight:700;color:var(--text3);text-align:center;max-width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;padding:0 1px;margin-top:1px;}
-.cplus{font-size:14px;color:var(--border2);font-weight:700;}
-.ctip{
-  display:none;position:absolute;bottom:calc(100% + 5px);left:50%;transform:translateX(-50%);
-  background:rgba(30,28,26,.92);color:#fff;font-size:9px;font-weight:600;border-radius:7px;
-  padding:4px 9px;white-space:nowrap;z-index:99;pointer-events:none;line-height:1.5;
-}
-.cell:hover .ctip{display:block;}
-
-/* coin pop */
-.coinpop{
-  position:absolute;font-size:11px;font-weight:800;color:var(--gold);
-  pointer-events:none;animation:floatup .9s ease forwards;z-index:50;white-space:nowrap;
-}
-@keyframes floatup{0%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translateY(-28px)}}
-@keyframes spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
-
-/* ══════════════════════════════════════════
-   CENTER — Graph + Eco info
-══════════════════════════════════════════ */
+.shop-col,.board-col,.center-col{min-width:0;overflow-y:auto;overscroll-behavior:contain}
+.shop-col{background:var(--surface);border-right:1px solid var(--border)}
 .center-col{
-  background:linear-gradient(180deg,var(--season-bg),var(--bg) 58%);
-  overflow-y:auto;
-  padding:12px;
-  display:flex;flex-direction:column;gap:12px;
-  transition:background .5s;
-  min-width:0;
+  background:var(--surface);border-left:1px solid var(--border);
+  padding:18px;display:flex;flex-direction:column;gap:14px;
 }
+.board-col{
+  padding:22px clamp(16px,3vw,40px) 40px;
+  display:flex;flex-direction:column;gap:14px;
+  background:linear-gradient(180deg,color-mix(in srgb,var(--season-bg) 70%,var(--bg)),var(--bg) 70%);
+  transition:background .6s;
+}
+.center-col>*,.board-inner>*{flex-shrink:0}
+.board-inner{width:100%;max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
 
-/* ══════════════════════════════════════════
-   RIGHT SIDEBAR
-══════════════════════════════════════════ */
-.right-col{
-  background:var(--surface);
-  border-left:1px solid var(--border);
-  overflow-y:auto;
-  display:flex;flex-direction:column;
-  min-width:0;
-}
-
-/* ══════════════════════════════════════════
-   CARDS (used in center & right)
-══════════════════════════════════════════ */
-.card{
-  background:var(--surface);
-  border:1px solid var(--border);
-  border-radius:var(--radius);
-  box-shadow:var(--shadow-sm);
-  overflow:hidden;
-}
-.card-head{
-  display:flex;align-items:center;justify-content:space-between;
-  padding:12px 14px 10px;
-  border-bottom:1px solid var(--border);
-}
-.card-title{
-  font-family:'Sora',sans-serif;
-  font-size:12px;font-weight:700;color:var(--text);
-  display:flex;align-items:center;gap:5px;
-}
-.card-badge{
-  font-size:8.5px;font-weight:700;
-  padding:2px 7px;border-radius:5px;
-  background:var(--infobg);color:var(--info);
-}
-.card-body{padding:12px 14px;}
-
-/* GRAPH CARD */
-.graph-card{
-  background:var(--surface);border:1px solid var(--border);
-  border-radius:var(--radius);box-shadow:var(--shadow-sm);overflow:hidden;
-}
-#ecoCanvas{
-  width:100%;height:auto;display:block;
-  background:var(--season-bg);
-}
-.season-panel{
-  display:grid;
-  grid-template-columns:1fr auto;
-  gap:8px 14px;
-  align-items:center;
-  background:var(--surface);
-  border:1px solid var(--season-border);
-  border-left:5px solid var(--season-accent);
-  border-radius:var(--radius);
-  box-shadow:var(--shadow-sm);
-  padding:12px 14px;
-}
-.season-title{
-  font-family:'Sora',sans-serif;
-  font-size:13px;font-weight:800;color:var(--text);
-  display:flex;align-items:center;gap:7px;
-}
-.season-effect{font-size:10.5px;color:var(--text2);line-height:1.55;margin-top:3px;}
-.season-mult{
-  font-family:'Sora',sans-serif;
-  font-size:18px;font-weight:800;color:var(--season-accent);
-  white-space:nowrap;
-}
-.season-progress{grid-column:1/-1;height:7px;background:var(--surface2);border-radius:99px;overflow:hidden;}
-.season-progress-fill{height:100%;width:0%;background:var(--season-accent);border-radius:99px;transition:width .3s linear,background .5s;}
-.graph-card .card-head{padding:10px 14px;}
-.graph-card .card-title{font-size:13px;}
-.graph-hint{font-size:9px;color:var(--text3)}
-.center-actions{
-  display:grid;
-  grid-template-columns:1.2fr repeat(3,.75fr);
-  gap:10px;
-}
-.gnn-summary{
-  background:var(--surface);
-  border:1px solid var(--border);
-  border-radius:var(--radius);
-  box-shadow:var(--shadow-sm);
-  padding:12px 14px;
-  min-height:74px;
-}
-.gnn-summary-title{
-  font-family:'Sora',sans-serif;
-  font-size:12px;font-weight:800;color:var(--text);
-  display:flex;align-items:center;justify-content:space-between;gap:8px;
-  margin-bottom:7px;
-}
-.gnn-summary-text{font-size:10.5px;color:var(--text2);line-height:1.65;}
-.detail-btn{
-  min-height:74px;
-  border:1px solid var(--border);
-  border-radius:var(--radius);
-  background:var(--surface);
-  box-shadow:var(--shadow-sm);
-  cursor:pointer;
-  display:flex;flex-direction:column;align-items:flex-start;justify-content:center;
-  padding:12px 14px;
-  color:var(--text);
-  font-family:sans-serif;
-  transition:transform .12s,border-color .15s,background .15s;
-}
-.detail-btn:hover{transform:translateY(-1px);border-color:var(--accent2);background:var(--accentbg);}
-.detail-btn strong{font-size:12px;font-weight:800;margin-bottom:3px;}
-.detail-btn span{font-size:9.5px;color:var(--text2);line-height:1.35;text-align:left;}
-@media (max-width:1100px){
-  .center-actions{grid-template-columns:1fr 1fr;}
-}
-
-/* ══════════════════════════════════════════
-   SHOP (right sidebar)
-══════════════════════════════════════════ */
-.shop-section{padding:12px 14px;}
-.shop-tabs{display:flex;flex-wrap:wrap;gap:3px;margin-bottom:10px;}
-.tab{
-  font-size:9.5px;font-weight:700;
-  padding:4px 8px;border-radius:6px;cursor:pointer;
-  background:var(--surface2);color:var(--text2);
-  border:1px solid var(--border);transition:all .12s;
-}
-.tab.on{background:var(--accent);color:#fff;border-color:var(--accent);}
-.tab:hover:not(.on){background:var(--accentbg);border-color:var(--accent2);color:var(--accent);}
-
-.slist{display:flex;flex-direction:column;gap:4px;max-height:220px;overflow-y:auto;padding-right:2px;}
-.slist::-webkit-scrollbar{width:4px;}
-.slist::-webkit-scrollbar-thumb{background:var(--border2);border-radius:4px;}
-
-.si{
-  display:flex;align-items:center;gap:8px;
-  padding:7px 9px;border-radius:var(--radius-sm);
-  border:1px solid var(--border);cursor:pointer;
-  background:var(--surface2);transition:all .12s;
-}
-.si:hover{border-color:var(--accent2);background:var(--accentbg);}
-.si.on{border-color:var(--accent)!important;background:var(--accentbg)!important;box-shadow:0 0 0 2px rgba(26,127,110,.15);}
-.si.locked{opacity:.35;cursor:not-allowed;}
-.si-em{font-size:20px;width:26px;text-align:center;flex-shrink:0;}
-.si-info{flex:1;min-width:0;}
-.si-name{font-size:11.5px;font-weight:700;color:var(--text);}
-.si-desc{font-size:9px;color:var(--text3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-.si-price{font-size:11px;font-weight:800;color:var(--gold);white-space:nowrap;}
-
-/* ══════════════════════════════════════════
-   GNN PANELS
-══════════════════════════════════════════ */
-.panel-section{
-  padding:12px 14px;
-  border-top:1px solid var(--border);
-}
-.panel-title{
-  font-family:'Sora',sans-serif;
-  font-size:12px;font-weight:700;color:var(--text);
-  margin-bottom:8px;
-  display:flex;align-items:center;gap:5px;justify-content:space-between;
-}
-
-.gnn-row{display:flex;align-items:flex-start;gap:5px;margin-bottom:3px;font-size:10.5px;line-height:1.5;}
-.gnn-msg{flex:1;color:var(--text2);}
-.badge{font-size:8.5px;font-weight:700;padding:2px 6px;border-radius:5px;white-space:nowrap;flex-shrink:0;}
-.bg{background:#d1fae5;color:#065f46;}
-.bw{background:var(--warnbg);color:var(--warn);}
-.bb{background:var(--badbg);color:var(--bad);}
-
-/* REC cards */
-.rec-item{
-  display:flex;align-items:flex-start;gap:8px;
-  padding:7px 9px;border-radius:var(--radius-sm);
-  border:1px solid var(--border);
-  background:var(--surface2);
-  cursor:pointer;transition:all .12s;
-  margin-bottom:5px;
-}
-.rec-item:hover{border-color:var(--accent2);background:var(--accentbg);}
-
-/* ══════════════════════════════════════════
-   UPGRADES & ACHIEVEMENTS
-══════════════════════════════════════════ */
-.upgrade-item{
-  display:flex;align-items:center;gap:8px;
-  padding:7px 9px;border-radius:var(--radius-sm);
-  border:1px solid var(--border);
-  background:var(--surface2);
-  margin-bottom:4px;
-}
-.upgrade-item.bought{background:var(--accentbg);border-color:var(--accentbg2);}
-.upgrade-item.available{background:var(--goldbg);border-color:var(--goldbr);}
-
-.ach{
-  display:flex;align-items:center;gap:7px;
-  padding:6px 9px;border-radius:var(--radius-sm);
-  border:1px solid var(--border);
-  background:var(--surface2);
-  font-size:10px;font-weight:600;color:var(--text);
-  margin-bottom:3px;
-}
-.ach.locked{opacity:.35;background:var(--bg);}
-.ach.unlocked{background:var(--accentbg);border-color:var(--accentbg2);color:var(--accent);}
-
-/* ══════════════════════════════════════════
-   MODAL
-══════════════════════════════════════════ */
-.overlay{
-  position:fixed;inset:0;
-  background:rgba(15,13,11,.55);
-  display:flex;align-items:center;justify-content:center;
-  z-index:300;padding:16px;
-  backdrop-filter:blur(4px);
-}
-.modal{
-  background:var(--surface);
-  border-radius:18px;padding:22px;
-  width:100%;max-width:320px;
-  border:1px solid var(--border);
-  box-shadow:0 8px 48px rgba(0,0,0,.2);
-}
-.wide-modal{
-  max-width:760px;
-  max-height:86vh;
-  overflow-y:auto;
-}
-.modal-head{
-  display:flex;align-items:center;justify-content:space-between;gap:12px;
+/* section headings shared by columns */
+.sec{padding:18px 18px 20px;border-bottom:1px solid var(--border)}
+.sec:last-child{border-bottom:none}
+.panel-title,.col-title{
+  font-size:15px;font-weight:700;color:var(--text);
+  display:flex;align-items:center;gap:8px;justify-content:space-between;
   margin-bottom:12px;
 }
-.modal-close{
-  border:1px solid var(--border);
-  background:var(--surface2);
-  color:var(--text2);
-  border-radius:8px;
-  width:32px;height:32px;
+.panel-sub,.col-title-sub{font-size:12px;font-weight:500;color:var(--text3)}
+
+/* ═══════════ BOARD (hero) ═══════════ */
+.board-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.board-title{
+  font-family:var(--font-num);font-size:26px;font-weight:800;letter-spacing:-.02em;line-height:1.1;color:var(--text);
+}
+.board-title .col-title-sub{font-family:var(--font);font-size:13px;margin-left:8px;letter-spacing:0}
+.sel-hint{
+  font-size:13px;font-weight:500;color:var(--text2);
+  padding:6px 12px;border-radius:999px;
+  background:var(--surface);border:1px dashed var(--border2);
+}
+body.placing .sel-hint{color:var(--accent);border-style:solid;border-color:var(--accentbg2);background:var(--accentbg);font-weight:700}
+
+.stats-bar{display:flex;flex-wrap:wrap;gap:8px}
+.stat-item{
+  display:flex;align-items:baseline;gap:6px;
+  padding:7px 12px;border-radius:12px;
+  background:var(--surface);border:1px solid var(--border);
+}
+.stat-num{font-family:var(--font-num);font-size:18px;font-weight:800;color:var(--text);font-variant-numeric:tabular-nums;line-height:1}
+.stat-lbl{font-size:12px;color:var(--text2);white-space:nowrap}
+.stat-item.earned{margin-left:auto;background:var(--goldbg);border-color:var(--goldbr)}
+.stat-item.earned .stat-num{color:var(--gold)}
+
+.event-bar{
+  display:none;align-items:center;gap:12px;
+  padding:10px 12px 10px 16px;border-radius:12px;
+  font-size:13.5px;font-weight:600;border:1px solid transparent;
+}
+.ev-good{background:var(--goodbg);color:var(--good);border-color:color-mix(in srgb,var(--good) 25%,transparent)}
+.ev-bad{background:var(--badbg);color:var(--bad);border-color:color-mix(in srgb,var(--bad) 25%,transparent)}
+.ev-info{background:var(--infobg);color:var(--info);border-color:color-mix(in srgb,var(--info) 25%,transparent)}
+.event-msg{flex:1;min-width:0;line-height:1.5}
+.event-info-btn{
+  width:32px;height:32px;border-radius:10px;flex-shrink:0;
+  border:1px solid currentColor;background:transparent;color:inherit;opacity:.75;
+  display:inline-grid;place-items:center;font-size:15px;
+}
+.event-info-btn:hover{opacity:1}
+
+.sel-bar{
+  display:none;
+  padding:10px 14px;border-radius:12px;
+  background:var(--accent);color:#fff;font-size:13.5px;font-weight:500;
+  box-shadow:var(--shadow);
+}
+.sel-bar b{font-weight:700}
+
+.lgrid-wrap{
+  padding:14px;border-radius:24px;
+  background:var(--season-soft);
+  border:1px solid var(--season-border);
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.5),var(--shadow);
+  transition:background .6s,border-color .6s;
+}
+html[data-theme="dark"] .lgrid-wrap{
+  background:color-mix(in srgb,var(--season-accent) 12%,var(--surface));
+  border-color:color-mix(in srgb,var(--season-accent) 30%,var(--border));
+  box-shadow:var(--shadow);
+}
+.lgrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+
+.cell{
+  aspect-ratio:1;border-radius:14px;position:relative;user-select:none;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  background:var(--surface);
+  border:1px solid color-mix(in srgb,var(--season-border) 70%,var(--border));
+  box-shadow:0 2px 0 color-mix(in srgb,var(--season-border) 80%,transparent);
   cursor:pointer;
-  font-size:18px;
-  line-height:1;
+  transition:transform .15s,box-shadow .15s,border-color .15s,background .5s;
 }
-.modal-close:hover{background:var(--accentbg);color:var(--accent);border-color:var(--accentbg2);}
-.modal-title{
-  font-family:'Sora',sans-serif;
-  font-size:16px;font-weight:700;color:var(--text);
-  margin-bottom:14px;
+.cell:hover{transform:translateY(-2px);border-color:var(--season-accent);box-shadow:0 4px 0 color-mix(in srgb,var(--season-accent) 35%,transparent)}
+.cell.ec{
+  background:color-mix(in srgb,var(--season-cell) 55%,transparent);
+  border:1.5px dashed color-mix(in srgb,var(--season-border) 90%,var(--border2));
+  box-shadow:none;
 }
-.modal-em{font-size:42px;text-align:center;margin-bottom:12px;}
-.flabel{font-size:11px;font-weight:600;color:var(--text2);display:block;margin-bottom:4px;}
-.modal input,.modal select{
-  width:100%;padding:8px 12px;border-radius:var(--radius-sm);
-  border:1.5px solid var(--border);
-  font-size:13px;font-family:sans-serif;
-  background:var(--surface2);color:var(--text);
-  margin-bottom:10px;outline:none;transition:border-color .15s;
+html[data-theme="dark"] .cell{background:var(--surface2)}
+html[data-theme="dark"] .cell.ec{background:transparent}
+.cell.ec:hover{background:var(--surface);transform:none;box-shadow:none}
+body.placing .cell.ec{border-color:var(--season-accent);background:color-mix(in srgb,var(--season-accent) 8%,transparent)}
+body.placing .cell.ec:hover{background:color-mix(in srgb,var(--season-accent) 18%,var(--surface))}
+body.placing .cell.ec:hover .cplus{color:var(--season-accent);transform:scale(1.25)}
+.cell.pc{background:linear-gradient(160deg,#d6f0fb,#9fd7ee);border-color:var(--sky)}
+html[data-theme="dark"] .cell.pc{background:linear-gradient(160deg,#18445a,#123447)}
+.cell.hl{border-color:var(--coin)!important;box-shadow:0 0 0 3px color-mix(in srgb,var(--coin) 35%,transparent)}
+.cem{font-size:clamp(20px,3.2vw,32px);line-height:1}
+.cnm{font-size:clamp(9px,.9vw,11.5px);font-weight:600;color:var(--text2);max-width:92%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.cplus{font-size:18px;font-weight:300;color:var(--border2);transition:transform .15s,color .15s}
+.clv{position:absolute;top:4px;right:6px;font-size:9px;line-height:1;letter-spacing:-1px}
+.ctip{
+  display:none;position:absolute;bottom:calc(100% + 8px);left:50%;transform:translateX(-50%);
+  background:var(--pine);color:var(--on-pine);
+  font-size:12px;font-weight:500;line-height:1.5;text-align:center;
+  border-radius:10px;padding:6px 10px;white-space:nowrap;z-index:20;pointer-events:none;
+  box-shadow:var(--shadow);
 }
-.modal input:focus,.modal select:focus{border-color:var(--accent2);}
-.mbtns{display:flex;gap:8px;margin-top:4px;}
-.mbtn{
-  flex:1;padding:9px;border-radius:var(--radius-sm);
-  border:1px solid var(--border);font-size:13px;
-  font-weight:700;font-family:sans-serif;cursor:pointer;
-  transition:all .12s;
-}
-.mbtn-cancel{background:var(--surface2);color:var(--text2);}
-.mbtn-cancel:hover{background:var(--bg);}
-.mbtn-ok{background:var(--accent);color:#fff;border-color:var(--accent);}
-.mbtn-ok:hover{background:var(--accent2);}
-.mbtn-rm{background:var(--badbg);color:var(--bad);border-color:#fca5a5;}
-.mbtn-rm:hover{background:#fecaca;}
+.cell:hover .ctip{display:block}
 
-/* ══════════════════════════════════════════
-   TOAST
-══════════════════════════════════════════ */
-.toast{
-  position:fixed;bottom:24px;left:50%;
-  transform:translateX(-50%) translateY(60px);
-  background:#1e1c1a;color:#fff;
-  font-size:13px;font-weight:600;
-  font-family:sans-serif;
-  padding:10px 20px;border-radius:12px;
-  z-index:500;opacity:0;transition:all .3s;
-  pointer-events:none;white-space:nowrap;
-  box-shadow:0 4px 24px rgba(0,0,0,.3);
-  border:1px solid rgba(255,255,255,.1);
+.coinpop{
+  position:absolute;font-family:var(--font-num);font-size:13px;font-weight:800;color:var(--gold);
+  pointer-events:none;animation:floatup .9s ease forwards;z-index:10;white-space:nowrap;
 }
-.toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+@keyframes floatup{0%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translateY(-30px)}}
+@keyframes spin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
 
-/* ══════════════════════════════════════════
-   SCROLLBARS
-══════════════════════════════════════════ */
-::-webkit-scrollbar{width:5px;height:5px;}
-::-webkit-scrollbar-thumb{background:var(--border2);border-radius:5px;}
-::-webkit-scrollbar-track{background:transparent;}
+/* season panel (under the plot) */
+.season-panel{
+  display:grid;grid-template-columns:1fr auto;gap:10px 16px;align-items:center;
+  padding:14px 18px;border-radius:var(--radius);
+  background:var(--surface);border:1px solid var(--border);
+}
+.season-title{font-size:15px;font-weight:700;color:var(--text)}
+.season-effect{font-size:13px;color:var(--text2);margin-top:2px}
+.season-mult{font-family:var(--font-num);font-size:24px;font-weight:800;color:var(--season-accent);font-variant-numeric:tabular-nums}
+.season-progress{grid-column:1/-1;height:6px;background:var(--surface2);border-radius:99px;overflow:hidden}
+.season-progress-fill{height:100%;width:0;background:var(--season-accent);border-radius:99px;transition:width .3s linear,background .5s}
 
-/* ══════════════════════════════════════════
-   DIVIDER
-══════════════════════════════════════════ */
-.divider{height:1px;background:var(--border);margin:0;}
+/* ═══════════ SHOP (left) ═══════════ */
+.shop-section{padding:18px}
+.shop-tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.tab{
+  font-size:13px;font-weight:500;
+  padding:6px 11px;border-radius:999px;cursor:pointer;
+  background:var(--surface2);color:var(--text2);border:1px solid var(--border);
+  transition:background .12s,color .12s,border-color .12s;
+}
+.tab:hover:not(.on){border-color:var(--accent2);color:var(--accent)}
+.tab.on{background:var(--text);color:var(--surface);border-color:var(--text)}
 
-/* ══════════════════════════════════════════
-   ACTION BUTTON
-══════════════════════════════════════════ */
+.slist{display:flex;flex-direction:column;gap:6px}
+.si{
+  display:grid;grid-template-columns:40px 1fr auto;align-items:center;gap:10px;
+  padding:8px 12px 8px 8px;border-radius:12px;cursor:pointer;
+  background:var(--surface);border:1px solid var(--border);
+  transition:border-color .12s,background .12s,box-shadow .12s;
+}
+.si:hover{border-color:var(--accent2)}
+.si.on{border-color:var(--accent)!important;background:var(--accentbg)!important;box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 18%,transparent)}
+.si.locked{opacity:.45;cursor:not-allowed}
+.si-em{
+  width:40px;height:40px;border-radius:10px;font-size:22px;
+  display:grid;place-items:center;background:var(--surface2);
+}
+.si-info{min-width:0}
+.si-name{font-size:14px;font-weight:700;color:var(--text)}
+.si-desc{font-size:12px;color:var(--text3);line-height:1.4;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.si-price{font-family:var(--font-num);font-size:14px;font-weight:700;color:var(--gold);white-space:nowrap;font-variant-numeric:tabular-nums}
+
+/* upgrades */
+.upgrade-item{
+  display:grid;grid-template-columns:32px 1fr auto;align-items:center;gap:10px;
+  padding:9px 10px;border-radius:12px;margin-bottom:6px;
+  background:var(--surface);border:1px solid var(--border);
+}
+.upgrade-item.bought{background:var(--accentbg);border-color:var(--accentbg2)}
+.upgrade-item.locked{opacity:.55}
+.up-em{font-size:20px;text-align:center}
+.up-name{font-size:13.5px;font-weight:700;color:var(--text)}
+.up-desc{font-size:12px;color:var(--text3);line-height:1.4}
+.up-buy{
+  font-family:var(--font-num);font-size:13px;font-weight:700;white-space:nowrap;
+  padding:6px 10px;border-radius:9px;border:1px solid var(--border);
+  background:var(--surface2);color:var(--text3);cursor:not-allowed;
+}
+.up-buy.can{background:var(--accent);border-color:var(--accent);color:#fff;cursor:pointer}
+.up-buy.can:hover{background:var(--accent2)}
+.up-done{font-size:12px;font-weight:700;color:var(--good);padding:4px 8px}
+
+/* ═══════════ INSIGHTS (right) ═══════════ */
+.card,.graph-card{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--radius);overflow:hidden;
+}
+.card-head{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:14px 16px 10px;
+}
+.card-title{font-size:15px;font-weight:700;color:var(--text);display:flex;align-items:center;gap:8px}
+.card-badge{
+  font-size:11px;font-weight:600;padding:2px 8px;border-radius:999px;
+  background:var(--infobg);color:var(--info);
+}
+.card-body{padding:4px 16px 16px}
+.graph-card{background:var(--surface2)}
+.graph-card .card-head{padding-bottom:6px}
+.graph-legend{display:flex;gap:12px;font-size:12px;color:var(--text2)}
+.graph-legend span{display:inline-flex;align-items:center;gap:5px}
+.graph-legend i{width:14px;height:3px;border-radius:2px;display:inline-block}
+#ecoCanvas{width:100%;height:280px;display:block}
+
+.center-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.gnn-summary{
+  grid-column:1/-1;
+  padding:14px 16px;border-radius:var(--radius);
+  background:var(--surface);border:1px solid var(--border);
+}
+.gnn-summary-title{
+  font-size:15px;font-weight:700;color:var(--text);
+  display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;
+}
+.gnn-summary-text{font-size:13.5px;color:var(--text2);line-height:1.7}
+.detail-btn{
+  display:flex;flex-direction:column;align-items:flex-start;gap:2px;
+  padding:12px;border-radius:14px;text-align:left;
+  background:var(--surface);border:1px solid var(--border);color:var(--text);
+  transition:border-color .15s,background .15s;
+}
+.detail-btn:hover{border-color:var(--accent2);background:var(--accentbg)}
+.detail-btn strong{font-size:13.5px;font-weight:700}
+.detail-btn span{font-size:11.5px;color:var(--text3);line-height:1.4}
+
+.center-col .panel-section{padding:0}
+.ach{
+  display:flex;align-items:center;gap:10px;
+  padding:8px 10px;border-radius:12px;margin-bottom:6px;
+  background:var(--surface2);border:1px solid var(--border);
+  font-size:13px;color:var(--text);
+}
+.ach.locked{opacity:.5}
+.ach.unlocked{background:var(--accentbg);border-color:var(--accentbg2)}
+.ach-em{font-size:20px;width:26px;text-align:center}
+.ach-name{font-size:13px;font-weight:700}
+.ach-desc{font-size:12px;color:var(--text3);line-height:1.4}
+.ach-list{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.ach-list .ach{margin:0}
+
+.log-list{max-height:220px;overflow-y:auto;display:flex;flex-direction:column;gap:2px}
+.log-row{display:grid;grid-template-columns:auto 1fr;gap:10px;padding:5px 2px;font-size:12.5px;border-bottom:1px solid var(--border)}
+.log-row:last-child{border-bottom:none}
+.log-ts{font-family:var(--font-num);font-size:11.5px;color:var(--text3);font-variant-numeric:tabular-nums}
+.log-msg{color:var(--text2)}
+.log-good .log-msg{color:var(--good)}
+.log-bad .log-msg{color:var(--bad)}
+.log-warn .log-msg{color:var(--warn)}
+.log-empty{font-size:12.5px;color:var(--text3)}
+
+/* GNN report content (inside modal) */
+.gnn-row{display:flex;align-items:flex-start;gap:8px;margin-bottom:6px;font-size:13px;line-height:1.55}
+.gnn-msg{flex:1;color:var(--text2)}
+.badge{font-size:11px;font-weight:700;padding:2px 7px;border-radius:7px;white-space:nowrap;flex-shrink:0}
+.bg{background:var(--goodbg);color:var(--good)}
+.bw{background:var(--warnbg);color:var(--warn)}
+.bb{background:var(--badbg);color:var(--bad)}
+.rec-item{
+  display:flex;align-items:flex-start;gap:10px;
+  padding:10px 12px;border-radius:12px;margin-bottom:6px;
+  border:1px solid var(--border);background:var(--surface2);cursor:pointer;
+}
+.rec-item:hover{border-color:var(--accent2);background:var(--accentbg)}
+.wide-modal .card{border:none;border-radius:0;border-top:1px solid var(--border)}
+.wide-modal .card:first-of-type{border-top:none}
+.wide-modal .card-head{padding:14px 0 8px}
+.wide-modal .card-body{padding:0 0 14px}
+#gnnOut,#gnnRec,#importanceOut{font-size:13px!important;line-height:1.7!important}
+/* injected report/market/leaderboard markup uses tiny inline sizes; lift them to a readable floor */
+:is(.modal,#saveModal,#loadModal,#savePromptModal) :is([style*="font-size:8"],[style*="font-size:9"]){font-size:11.5px!important}
+:is(.modal,#saveModal,#loadModal,#savePromptModal) [style*="font-size:10"]{font-size:12.5px!important}
+:is(.modal,#saveModal,#loadModal,#savePromptModal) [style*="font-size:11px"]{font-size:13px!important}
+
 .action-btn{
-  display:block;width:100%;padding:8px;
-  border-radius:var(--radius-sm);
-  border:1px solid var(--accent);
-  background:linear-gradient(135deg,var(--accent),var(--accent2));
-  color:#fff;font-size:11px;font-weight:700;
-  font-family:sans-serif;
-  cursor:pointer;text-align:center;
-  transition:opacity .15s;
+  display:block;width:100%;padding:10px;border-radius:12px;
+  border:1px solid var(--accent);background:var(--accent);color:#fff;
+  font-size:13.5px;font-weight:700;text-align:center;
 }
-.action-btn:hover{opacity:.9;}
+.action-btn:hover{background:var(--accent2)}
+.pbar-wrap{height:6px;background:var(--border);border-radius:99px;overflow:hidden}
+.pbar-fill{height:100%;border-radius:99px;transition:width .6s}
+.divider{display:none}
 
-/* progress bars used in GNN */
-.pbar-wrap{height:5px;background:var(--border);border-radius:99px;overflow:hidden;}
-.pbar-fill{height:100%;border-radius:99px;transition:width .6s;}
+/* ═══════════ MODALS ═══════════ */
+.overlay{
+  position:fixed;inset:0;z-index:300;padding:20px;
+  display:flex;align-items:center;justify-content:center;
+  background:rgba(10,22,18,.5);backdrop-filter:blur(6px);
+}
+.modal,
+#saveModal>div,#loadModal>div,#savePromptModal>div{
+  background:var(--surface)!important;color:var(--text);
+  border:1px solid var(--border)!important;
+  border-radius:20px!important;padding:24px!important;
+  width:100%;max-width:360px;
+  box-shadow:0 24px 64px -24px rgba(0,0,0,.45)!important;
+}
+#saveModal,#loadModal,#savePromptModal{background:rgba(10,22,18,.5)!important;backdrop-filter:blur(6px)}
+.wide-modal{max-width:760px;max-height:86vh;overflow-y:auto}
+.modal-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+.modal-close{
+  width:34px;height:34px;border-radius:10px;flex-shrink:0;
+  border:1px solid var(--border);background:var(--surface2);color:var(--text2);
+  font-size:20px;line-height:1;
+}
+.modal-close:hover{background:var(--accentbg);color:var(--accent)}
+.modal-title{font-size:18px;font-weight:700;color:var(--text);margin-bottom:14px}
+.modal-em{font-size:48px;text-align:center;margin:4px 0 14px}
+.flabel{font-size:13px;font-weight:600;color:var(--text2);display:block;margin-bottom:6px}
+.modal input,.modal select{
+  width:100%;padding:10px 12px;border-radius:12px;
+  border:1px solid var(--border2);background:var(--surface2);color:var(--text);
+  font-size:14px;margin-bottom:14px;outline:none;transition:border-color .15s,box-shadow .15s;
+}
+.modal input:focus,.modal select:focus{border-color:var(--accent2);box-shadow:var(--focus)}
+.mbtns{display:flex;gap:8px;margin-top:4px}
+.mbtn{
+  flex:1;padding:11px;border-radius:12px;font-size:14px;font-weight:700;
+  border:1px solid var(--border);transition:background .12s;
+}
+.mbtn-cancel{background:var(--surface2);color:var(--text2)}
+.mbtn-cancel:hover{background:var(--border)}
+.mbtn-ok{background:var(--accent);border-color:var(--accent);color:#fff}
+.mbtn-ok:hover{background:var(--accent2)}
+.mbtn-rm{background:var(--badbg);color:var(--bad);border-color:color-mix(in srgb,var(--bad) 30%,transparent)}
+.mbtn-rm:hover{background:color-mix(in srgb,var(--bad) 18%,var(--badbg))}
 
-/* RESPONSIVE */
-@media (max-width:1180px){
-  .topbar{
-    height:auto;
-    min-height:52px;
-    padding:8px 14px;
-    flex-wrap:wrap;
-    align-content:center;
-  }
-  .eco-wrap{order:5;flex:1 1 260px;max-width:none;}
-  .top-btns{margin-left:auto;}
-  .topbar > div:last-child{margin-left:auto;}
+.event-guide-modal,.eco-score-modal{max-width:540px;max-height:86vh;overflow-y:auto}
+.event-guide-intro{font-size:13px;color:var(--text2);line-height:1.65;padding:10px 12px;border-radius:12px;background:var(--surface2);border:1px solid var(--border);margin-bottom:12px}
+.event-guide-card{display:grid;grid-template-columns:32px 1fr;gap:10px;padding:10px 0;border-bottom:1px solid var(--border)}
+.event-guide-card:last-child{border-bottom:none}
+.event-guide-icon{font-size:22px;text-align:center;line-height:1.3}
+.event-guide-main{min-width:0}
+.event-guide-head{display:flex;align-items:center;gap:8px;margin-bottom:4px;flex-wrap:wrap}
+.event-guide-name{font-size:14px;font-weight:700;color:var(--text)}
+.event-guide-pill{font-size:11px;font-weight:700;padding:1px 8px;border-radius:999px;border:1px solid}
+.event-guide-meta{font-size:12px;color:var(--text3);margin-left:auto;white-space:nowrap}
+.event-guide-effect{font-size:13px;color:var(--text);line-height:1.55;font-weight:600}
+.event-guide-msg{font-size:12.5px;color:var(--text2);line-height:1.5;margin-top:3px}
+.score-meter-row{display:grid;grid-template-columns:110px 1fr 44px;gap:10px;align-items:center;margin-bottom:10px}
+.score-meter-name{font-size:13px;font-weight:600;color:var(--text2)}
+.score-meter-track{height:8px;background:var(--surface2);border-radius:99px;overflow:hidden;border:1px solid var(--border)}
+.score-meter-fill{height:100%;border-radius:99px;transition:width .4s}
+.score-meter-val{font-family:var(--font-num);font-size:13px;font-weight:700;text-align:right;color:var(--text2)}
+.score-calc{margin-top:12px;padding:12px 14px;border:1px solid var(--border);border-radius:12px;background:var(--surface2)}
+.score-calc-title{font-size:13px;font-weight:700;color:var(--text);margin-bottom:8px}
+.score-calc-row{display:flex;justify-content:space-between;gap:10px;font-size:13px;line-height:1.6;color:var(--text2);padding:2px 0}
+.score-calc-row b{font-weight:700;color:var(--text);font-variant-numeric:tabular-nums}
+.score-calc-note{margin-top:8px;font-size:12px;line-height:1.5;color:var(--text3)}
+
+/* ═══════════ TOAST ═══════════ */
+.toast{
+  position:fixed;bottom:28px;left:50%;z-index:500;
+  transform:translate(-50%,40px);opacity:0;pointer-events:none;
+  background:var(--pine);color:var(--on-pine);
+  font-size:14px;font-weight:500;
+  padding:12px 20px;border-radius:14px;white-space:nowrap;
+  box-shadow:0 12px 32px -12px rgba(0,0,0,.5);
+  transition:opacity .25s,transform .25s;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+::-webkit-scrollbar{width:8px;height:8px}
+::-webkit-scrollbar-thumb{background:var(--border2);border-radius:8px;border:2px solid transparent;background-clip:padding-box}
+::-webkit-scrollbar-track{background:transparent}
+
+/* ═══════════ RESPONSIVE ═══════════ */
+@media (max-width:1360px){
+  .wrap{grid-template-columns:280px minmax(0,1fr) 360px}
+  .tbtn .tl{display:none}
+  .tbtn{padding:8px 9px}
+  .eco-wrap{max-width:300px}
+}
+@media (max-width:1100px){
+  :root{--header-h:auto}
+  .topbar{position:relative;flex-wrap:wrap;gap:12px 16px;padding:10px 16px}
+  .eco-wrap{order:5;flex:1 1 100%;max-width:none}
+  .top-right{order:3}
+  .tbtn .tl{display:inline}
   .wrap{
-    grid-template-columns:minmax(260px,320px) minmax(0,1fr);
-    grid-template-rows:auto auto auto;
-    min-height:calc(100vh - 68px);
+    height:auto;min-height:0;
+    grid-template-columns:300px minmax(0,1fr);
+    grid-template-areas:"shop board" "insights insights";
   }
-  .stats-bar{grid-column:1/-1;overflow-x:auto;padding:0 12px;}
-  .stat-item{padding:9px 12px;flex:0 0 auto;}
-  .left-col{grid-column:1;border-right:1px solid var(--border);}
-  .center-col{grid-column:2;}
-  .right-col{
-    grid-column:1/-1;
-    border-left:none;
-    border-top:1px solid var(--border);
-    display:grid;
-    grid-template-columns:1.2fr 1fr 1fr 1fr;
-    align-items:start;
+  .shop-col{grid-area:shop;overflow:visible}
+  .board-col{grid-area:board;overflow:visible}
+  .center-col{
+    grid-area:insights;overflow:visible;border-left:none;border-top:1px solid var(--border);
+    display:grid;grid-template-columns:1fr 1fr;align-items:start;
   }
-  .right-col .divider{display:none;}
-  .shop-section,.panel-section{border-top:none;border-right:1px solid var(--border);}
-  .right-col > :last-child{border-right:none;}
-  .slist{max-height:260px;}
+  .center-col>.graph-card{grid-row:span 2}
 }
-
-@media (max-width:820px){
-  body{overflow-x:hidden;}
-  .topbar{
-    position:sticky;
-    gap:8px;
-    padding:8px 10px;
+@media (max-width:760px){
+  body{font-size:14px}
+  .topbar{padding:10px 12px;gap:10px}
+  .logo{font-size:18px}
+  .logo-mark{width:26px;height:26px;font-size:15px}
+  .coin-block{margin-left:auto;padding:4px 12px 4px 6px}
+  .coin-val{font-size:18px}
+  .season-badge{order:4}
+  .top-right{order:6;width:100%;margin:0;gap:10px;justify-content:space-between}
+  .top-btns{overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;flex:1;min-width:0}
+  .top-btns::-webkit-scrollbar{display:none}
+  .tbtn{padding:8px 10px;font-size:13px;flex-shrink:0;background:rgba(255,255,255,.06)}
+  .tb-sep{display:none}
+  .wrap{display:flex;flex-direction:column}
+  .board-col{order:1;padding:16px 12px 20px}
+  .shop-col{order:2;border-right:none;border-top:1px solid var(--border)}
+  .center-col{order:3;display:flex;padding:16px 12px}
+  .board-title{font-size:22px}
+  .stats-bar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+  .stat-item{padding:6px 10px;gap:5px}
+  .stat-num{font-size:16px}
+  .stat-lbl{font-size:11.5px}
+  .stat-item.earned{margin-left:0}
+  .lgrid-wrap{padding:8px;border-radius:18px}
+  .lgrid{gap:5px}
+  .cell{border-radius:10px}
+  .cell:hover{transform:none}
+  .cem{font-size:clamp(18px,6vw,26px)}
+  .cnm{font-size:clamp(8px,2.4vw,10.5px)}
+  .ctip{display:none!important}
+  .sel-bar{position:fixed;left:12px;right:12px;bottom:12px;z-index:150}
+  .ach-list{grid-template-columns:1fr}
+  .center-actions{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .detail-btn span{display:none}
+  .overlay{align-items:flex-end;padding:0}
+  .modal,.wide-modal,.event-guide-modal,.eco-score-modal{
+    max-width:none!important;width:100%!important;max-height:88vh!important;overflow-y:auto;
+    border-radius:20px 20px 0 0!important;padding:20px!important;
   }
-  .logo{font-size:15px;}
-  .coin-block{padding:4px 8px;}
-  .coin-val{font-size:15px;}
-  .season-badge{font-size:10px;padding:3px 8px;}
-  .top-btns{
-    order:6;
-    width:100%;
-    display:grid;
-    grid-template-columns:repeat(4,minmax(0,1fr));
-    gap:5px;
-  }
-  .tbtn{
-    width:100%;
-    padding:7px 5px;
-    font-size:10px;
-    text-align:center;
-  }
-  .topbar > div:last-child{
-    order:4;
-    align-items:flex-start!important;
-    margin-left:0!important;
-  }
-  #apiStatus{font-size:8.5px;}
-
-  .wrap{
-    display:flex;
-    flex-direction:column;
-    min-height:auto;
-  }
-  .stats-bar{
-    display:grid;
-    grid-template-columns:repeat(3,minmax(0,1fr));
-    gap:0;
-    padding:0;
-    overflow:visible;
-  }
-  .stat-item{
-    min-width:0;
-    padding:9px 8px;
-    justify-content:center;
-    border-right:1px solid var(--border);
-    border-bottom:1px solid var(--border);
-  }
-  .stat-item[style*="margin-left:auto"]{margin-left:0!important;}
-  .stat-num{font-size:16px;}
-  .stat-lbl{font-size:9px;}
-  .event-bar{
-    margin:8px 10px!important;
-    align-self:stretch!important;
-    font-size:11px;
-  }
-
-  .left-col,.center-col,.right-col{
-    width:100%;
-    border-left:none;
-    border-right:none;
-    overflow:visible;
-  }
-  .col-head{
-    padding:12px 12px 9px;
-    gap:8px;
-    flex-wrap:wrap;
-  }
-  .sel-hint{margin-left:auto;}
-  .lgrid-wrap{padding:10px;}
-  .lgrid{gap:4px;}
-  .cell{border-radius:8px;}
-  .cell:hover{transform:none;}
-  .cem{font-size:clamp(15px,5.2vw,20px);}
-  .cnm{font-size:clamp(5.5px,1.8vw,7px);}
-
-  .center-col{padding:10px;gap:10px;}
-  .card-head,.graph-card .card-head{padding:10px 12px;}
-  .card-body{padding:11px 12px;}
-  .graph-hint{display:none;}
-  .season-panel{
-    grid-template-columns:1fr;
-    gap:8px;
-    padding:11px 12px;
-  }
-  .season-mult{justify-self:start;font-size:16px;}
-  .center-actions{grid-template-columns:1fr;}
-  .gnn-summary,.detail-btn{min-height:auto;}
-  .detail-btn{padding:11px 12px;}
-
-  .right-col{
-    display:block;
-    border-top:1px solid var(--border);
-  }
-  .shop-section,.panel-section{
-    border-right:none;
-    border-top:1px solid var(--border);
-    padding:12px;
-  }
-  .shop-section{border-top:none;}
-  .shop-tabs{gap:5px;}
-  .tab{flex:1 1 auto;text-align:center;padding:7px 8px;font-size:10px;}
-  .slist{max-height:none;}
-  .si{padding:9px 10px;}
-  .si-desc{white-space:normal;line-height:1.35;}
-
-  .overlay{
-    align-items:flex-start;
-    padding:10px;
-    overflow-y:auto;
-  }
-  .modal,.wide-modal,.event-guide-modal{
-    max-width:none!important;
-    width:min(100%,560px)!important;
-    max-height:none!important;
-    padding:18px;
-    border-radius:14px;
-  }
-  .modal-head{align-items:flex-start;}
-  .modal table{
-    min-width:420px;
-  }
-  .modal [style*="display:flex"]{
-    flex-wrap:wrap;
-    min-width:0;
-  }
-  .modal [style*="justify-content:space-between"] > div,
-  .modal [style*="flex:1"]{
-    min-width:0;
-  }
-  .modal input[style*="width:80%"]{
-    width:100%!important;
-  }
-  .mbtns{flex-direction:column;}
-  .toast{
-    left:10px;
-    right:10px;
-    bottom:14px;
-    transform:translateY(60px);
-    text-align:center;
-    white-space:normal;
-  }
-  .toast.show{transform:translateY(0);}
-}
-
-@media (max-width:460px){
-  .topbar{gap:7px;}
-  .logo{flex:1 1 auto;}
-  .coin-block{margin-left:auto;}
-  .eco-wrap{flex-basis:100%;order:5;}
-  .top-btns{grid-template-columns:repeat(3,minmax(0,1fr));}
-  .stats-bar{grid-template-columns:repeat(2,minmax(0,1fr));}
-  .col-title{font-size:12px;}
-  .col-title-sub{font-size:9px;}
-  .sel-hint{width:100%;text-align:center;}
-  .lgrid-wrap{padding:8px;}
-  .lgrid{gap:3px;}
-  .card-title,.graph-card .card-title{font-size:11.5px;}
-  .season-title{font-size:12px;}
-  .event-guide-card{grid-template-columns:24px 1fr;gap:7px;}
-  .event-guide-icon{width:24px;font-size:18px;}
-  .event-guide-meta{margin-left:0;}
+  .modal table{min-width:420px}
+  .modal [style*="display:flex"]{flex-wrap:wrap;min-width:0}
+  .mbtns{flex-direction:column-reverse}
+  .toast{left:12px;right:12px;bottom:16px;transform:translateY(40px);white-space:normal;text-align:center}
+  .toast.show{transform:translateY(0)}
+  body.placing .toast{bottom:76px}
 }
 </style>
 </head>
 <body>
 
-<!-- TOPBAR -->
-<div class="topbar">
+<!-- HEADER -->
+<header class="topbar">
   <div class="logo">
-    <div class="logo-dot"></div>
-    🌿 EcoChain
+    <span class="logo-mark" aria-hidden="true">🌿</span>
+    EcoChain
   </div>
 
-  <div class="coin-block">
-    <span style="font-size:18px">🪙</span>
+  <div class="coin-block" title="目前金幣與每秒收益">
+    <span class="coin-ico" aria-hidden="true">🪙</span>
     <div>
       <div class="coin-val" id="coinVal">120</div>
-      <div class="gps-val">+<span id="gpsVal">2.0</span>/秒</div>
+      <div class="gps-val">每秒 +<span id="gpsVal">2.0</span></div>
     </div>
   </div>
 
   <div class="eco-wrap">
     <div class="eco-lbl">
       <span class="eco-title">生態健康度 <button class="eco-info-btn" type="button" title="查看分數說明" aria-label="查看生態健康度分數說明" onclick="openEcoScoreModal()">?</button></span>
-      <strong><span id="ecoScoreTop">10</span>/100</strong>
+      <strong><span id="ecoScoreTop">10</span><small> / 100</small></strong>
     </div>
     <div class="eco-track">
       <div class="eco-fill" id="ecoFill" style="width:10%;background:var(--bad)"></div>
@@ -898,176 +694,134 @@ body{
 
   <div class="season-badge" id="seasonBadge">🌱 春季</div>
 
-  <div class="top-btns">
-    <button class="tbtn" onclick="openSaveModal()">💾 存檔</button>
-    <button class="tbtn" onclick="openLoadModal()">📂 讀檔</button>
-    <button class="tbtn" onclick="openEncyc()">📖 百科</button>
-    <button class="tbtn" onclick="openMarket()">🛒 市場</button>
-    <button class="tbtn gold" onclick="openLeaderboard()">🏆 排行</button>
-    <button class="tbtn" id="darkBtn" onclick="toggleDark()">🌙 深色</button>
-    <button class="tbtn danger" onclick="resetGame()">🔄 重置</button>
+  <div class="top-right">
+    <span id="apiStatus">後端離線</span>
+    <nav class="top-btns" aria-label="遊戲選單">
+      <button class="tbtn primary" type="button" title="存檔" onclick="openSaveModal()">💾 <span class="tl">存檔</span></button>
+      <button class="tbtn" type="button" title="讀檔" onclick="openLoadModal()">📂 <span class="tl">讀檔</span></button>
+      <span class="tb-sep" aria-hidden="true"></span>
+      <button class="tbtn" type="button" title="物種百科" onclick="openEncyc()">📖 <span class="tl">百科</span></button>
+      <button class="tbtn" type="button" title="特殊市場" onclick="openMarket()">🛒 <span class="tl">市場</span></button>
+      <button class="tbtn gold" type="button" title="排行榜" onclick="openLeaderboard()">🏆 <span class="tl">排行</span></button>
+      <span class="tb-sep" aria-hidden="true"></span>
+      <button class="tbtn" type="button" id="darkBtn" title="切換深色模式" onclick="toggleDark()">🌙 <span class="tl">深色</span></button>
+      <button class="tbtn danger" type="button" title="重新開始" onclick="resetGame()">🔄 <span class="tl">重置</span></button>
+    </nav>
   </div>
+</header>
 
-  <div style="display:flex;flex-direction:column;align-items:flex-end;gap:2px;">
-    <span id="apiStatus" style="font-size:10px;font-weight:700;white-space:nowrap;padding:2px 8px;border-radius:6px;background:rgba(220,38,38,.2);color:#fca5a5;border:1px solid rgba(220,38,38,.3);">🔴 後端離線</span>
-    <span style="font-size:9px;color:rgba(255,255,255,.3);white-space:nowrap;">SDG 14/15 · GNN</span>
-  </div>
-</div>
+<main class="wrap">
 
-<!-- WRAP: 3-column full-height grid -->
-<div class="wrap">
+  <!-- LEFT: spend (shop + upgrades) -->
+  <aside class="shop-col" aria-label="商店">
+    <section class="shop-section sec">
+      <div class="panel-title">商店 <span class="panel-sub">選一個物種，再點草地空格</span></div>
+      <div class="shop-tabs" id="tabsEl" role="tablist"></div>
+      <div class="slist" id="shopList"></div>
+    </section>
+    <section class="panel-section sec">
+      <div class="panel-title">土地升級</div>
+      <div id="upgradeList"></div>
+    </section>
+  </aside>
 
-  <!-- STATS BAR (full-width) -->
-  <div class="stats-bar">
-    <div class="stat-item">
-      <div>
-        <div class="stat-num" id="statPlants">0</div>
-        <div class="stat-lbl">🌿 植物</div>
-      </div>
-    </div>
-    <div class="stat-item">
-      <div>
-        <div class="stat-num" id="statHerb">0</div>
-        <div class="stat-lbl">🐑 草食</div>
-      </div>
-    </div>
-    <div class="stat-item">
-      <div>
-        <div class="stat-num" id="statPred">0</div>
-        <div class="stat-lbl">🦅 肉食</div>
-      </div>
-    </div>
-    <div class="stat-item">
-      <div>
-        <div class="stat-num" id="statAqua">0</div>
-        <div class="stat-lbl">🐟 水生</div>
-      </div>
-    </div>
-    <div class="stat-item">
-      <div>
-        <div class="stat-num" id="statTotal">0</div>
-        <div class="stat-lbl">🧬 物種</div>
-      </div>
-    </div>
-    <div class="stat-item" style="margin-left:auto">
-      <div>
-        <div class="stat-num" id="statEarned" style="color:var(--gold)">0</div>
-        <div class="stat-lbl">💰 總收益</div>
-      </div>
-    </div>
-    <!-- event bar inline -->
-    <div class="event-bar" id="eventBar" style="display:none;padding:10px 14px;align-self:center;border-radius:8px;margin-left:8px;"></div>
-  </div>
+  <!-- CENTER: the plot -->
+  <section class="board-col" aria-label="你的草地">
+    <div class="board-inner">
+      <div class="event-bar" id="eventBar" style="display:none"></div>
 
-  <!-- LEFT: Land Grid -->
-  <div class="left-col">
-    <div class="col-head">
-      <div class="col-title">
-        🗺️ 你的草地
-        <span class="col-title-sub">（35 格）</span>
+      <div class="board-head">
+        <h1 class="board-title">你的草地<span class="col-title-sub" id="gridSizeLabel">35 格</span></h1>
+        <div class="sel-hint" id="hintBar">先在商店挑一個物種</div>
       </div>
-      <div class="sel-hint" id="hintBar">在右側商店選物種</div>
-    </div>
-    <div class="sel-bar" id="selBar">✅ 已選：<span id="selName"></span>（🪙<span id="selCost"></span>）— 點空格放置</div>
-    <div class="lgrid-wrap">
-      <div class="lgrid" id="landGrid"></div>
-    </div>
-  </div>
 
-  <!-- CENTER: Graph + Analysis -->
-  <div class="center-col">
+      <div class="stats-bar">
+        <div class="stat-item"><span class="stat-num" id="statPlants">0</span><span class="stat-lbl">🌿 植物</span></div>
+        <div class="stat-item"><span class="stat-num" id="statHerb">0</span><span class="stat-lbl">🐑 草食</span></div>
+        <div class="stat-item"><span class="stat-num" id="statPred">0</span><span class="stat-lbl">🦅 肉食</span></div>
+        <div class="stat-item"><span class="stat-num" id="statAqua">0</span><span class="stat-lbl">🐟 水生</span></div>
+        <div class="stat-item"><span class="stat-num" id="statTotal">0</span><span class="stat-lbl">🧬 物種</span></div>
+        <div class="stat-item earned"><span class="stat-num" id="statEarned">0</span><span class="stat-lbl">💰 總收益</span></div>
+      </div>
 
-    <!-- ECO GRAPH -->
+      <div class="sel-bar" id="selBar">已選 <b id="selName"></b>，🪙<span id="selCost"></span>，點草地空格放置</div>
+
+      <div class="lgrid-wrap">
+        <div class="lgrid" id="landGrid"></div>
+      </div>
+
+      <div class="season-panel" id="seasonPanel">
+        <div>
+          <div class="season-title"><span id="seasonPanelName">🌱 春季</span></div>
+          <div class="season-effect" id="seasonEffect">萬物復甦，整體收益 +10%。</div>
+        </div>
+        <div class="season-mult" id="seasonMultiplier">x1.10</div>
+        <div class="season-progress"><div class="season-progress-fill" id="seasonProgress"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RIGHT: observe (graph, analysis, achievements, log) -->
+  <aside class="center-col" aria-label="生態分析">
+
     <div class="graph-card">
       <div class="card-head">
-        <div class="card-title">🕸️ GNN 生態關係圖</div>
-        <div style="font-size:9px;color:var(--text3)">節點=物種 · 邊色=捕食/共生/授粉</div>
+        <div class="card-title">食物網</div>
+        <div class="graph-legend" aria-label="圖例">
+          <span><i style="background:var(--edge-pred)"></i>捕食</span>
+          <span><i style="background:var(--edge-poll)"></i>授粉</span>
+          <span><i style="background:var(--edge-sym)"></i>共生</span>
+        </div>
       </div>
-      <canvas id="ecoCanvas" width="960" height="540"></canvas>
+      <canvas id="ecoCanvas" width="400" height="280" role="img" aria-label="草地上物種之間的捕食、授粉與共生關係圖"></canvas>
     </div>
 
-    <div class="season-panel" id="seasonPanel">
-      <div>
-        <div class="season-title"><span id="seasonPanelName">🌱 春季</span></div>
-        <div class="season-effect" id="seasonEffect">萬物復甦，整體收益 +10%。</div>
-      </div>
-      <div class="season-mult" id="seasonMultiplier">x1.10</div>
-      <div class="season-progress"><div class="season-progress-fill" id="seasonProgress"></div></div>
-    </div>
-    <!-- GNN ANALYSIS -->
+    <!-- 以下三張卡片會在載入時移進「生態報告」視窗 -->
     <div class="card">
       <div class="card-head">
-        <div class="card-title">🧠 GNN 分析 <span class="card-badge" id="gnnBadge">⏳ 連線中</span></div>
+        <div class="card-title">GNN 分析 <span class="card-badge" id="gnnBadge">連線中</span></div>
       </div>
       <div class="card-body">
-        <div id="gnnOut" style="font-size:11px;color:var(--text3);line-height:1.7">放置生物後 GNN 即時分析...</div>
+        <div id="gnnOut" style="color:var(--text3)">放置生物後 GNN 會即時分析。</div>
         <div style="margin-top:10px">
-          <button class="action-btn" onclick="runImportance()">🔬 分析物種關鍵程度</button>
+          <button class="action-btn" onclick="runImportance()">分析物種關鍵程度</button>
         </div>
       </div>
     </div>
 
-    <!-- IMPORTANCE PANEL -->
     <div class="card" id="importancePanel" style="display:none">
       <div class="card-head">
-        <div class="card-title">🔬 生態重要性</div>
-        <button onclick="runImportance()" style="font-size:9px;font-weight:700;padding:3px 10px;border-radius:6px;border:1px solid var(--accent);background:var(--accentbg);color:var(--accent);cursor:pointer;">重新分析</button>
+        <div class="card-title">關鍵物種</div>
+        <button class="tab" onclick="runImportance()">重新分析</button>
       </div>
       <div class="card-body">
-        <div id="importanceOut" style="font-size:10.5px;color:var(--text2)">點擊「重新分析」查看每個物種的關鍵程度</div>
+        <div id="importanceOut" style="color:var(--text2)">點「重新分析」查看每個物種的關鍵程度。</div>
       </div>
     </div>
 
-    <!-- GNN REC -->
     <div class="card">
       <div class="card-head">
-        <div class="card-title">💡 GNN 購買推薦</div>
-        <div style="font-size:8.5px;color:var(--text3)">基於 1,300+ 筆真實食物網（Mangal）</div>
+        <div class="card-title">推薦補強</div>
+        <div style="font-size:12px;color:var(--text3)">依據 1,300+ 筆真實食物網</div>
       </div>
       <div class="card-body">
-        <div id="gnnRec" style="font-size:10.5px;color:var(--text3);line-height:1.8">分析中...</div>
+        <div id="gnnRec" style="color:var(--text3)">分析中…</div>
       </div>
     </div>
 
-  </div>
+    <section class="panel-section">
+      <div class="panel-title">成就</div>
+      <div id="achList" class="ach-list"></div>
+    </section>
 
-  <!-- RIGHT: Shop + Panels -->
-  <div class="right-col">
+    <section class="panel-section">
+      <div class="panel-title">事件日誌</div>
+      <div id="logList" class="log-list"></div>
+    </section>
 
-    <!-- SHOP -->
-    <div class="shop-section">
-      <div class="panel-title" style="margin-bottom:10px;">🛒 商店</div>
-      <div class="shop-tabs" id="tabsEl"></div>
-      <div class="slist" id="shopList"></div>
-    </div>
+  </aside>
 
-    <div class="divider"></div>
-
-    <!-- UPGRADES -->
-    <div class="panel-section">
-      <div class="panel-title">⬆️ 土地升級</div>
-      <div id="upgradeList"></div>
-    </div>
-
-    <div class="divider"></div>
-
-    <!-- ACHIEVEMENTS -->
-    <div class="panel-section">
-      <div class="panel-title">🏆 成就</div>
-      <div id="achList"></div>
-    </div>
-
-    <div class="divider"></div>
-
-    <!-- EVENT LOG -->
-    <div class="panel-section">
-      <div class="panel-title">📋 事件日誌</div>
-      <div id="logList" style="max-height:120px;overflow-y:auto;display:flex;flex-direction:column;gap:2px;font-size:10px;color:var(--text2);"></div>
-    </div>
-
-  </div>
-
-</div><!-- wrap -->
+</main>
 
 <!-- PLACE MODAL -->
 <div class="overlay" id="placeModal" style="display:none">
@@ -1295,17 +1049,9 @@ function setApiStatus(online) {
   if (online) maybeShowSavePromptSoon();
   var el = document.getElementById('apiStatus');
   if (!el) return;
-  if (online) {
-    el.textContent = '🟢 後端已連線';
-    el.style.background = 'rgba(5,150,105,.25)';
-    el.style.color = '#6ee7b7';
-    el.style.borderColor = 'rgba(5,150,105,.4)';
-  } else {
-    el.textContent = '🔴 後端離線';
-    el.style.background = 'rgba(220,38,38,.2)';
-    el.style.color = '#fca5a5';
-    el.style.borderColor = 'rgba(220,38,38,.3)';
-  }
+  el.textContent = online ? 'GNN 已連線' : '後端離線';
+  el.classList.toggle('online', !!online);
+  el.title = online ? '後端與 GNN 模型正常運作' : '連不到後端，改用本機規則計分';
 }
 
 async function checkBackendHealth() {
@@ -1772,9 +1518,9 @@ function openSaveModal() {
   if (slots.length < MAX_SLOTS) {
     html += '<div style="border:1.5px dashed var(--border);border-radius:10px;padding:12px;margin-bottom:8px;text-align:center">' 
       + '<div style="font-size:12px;color:var(--text2);margin-bottom:8px">＋ 新建角色存檔</div>' 
-      + '<input id="newCharName" placeholder="角色名稱（例：加薪的農場）" maxlength="20" style="width:100%;box-sizing:border-box;padding:6px 10px;border-radius:7px;border:1.5px solid var(--border);font-size:12px;font-family:sans-serif;margin-bottom:6px;background:var(--bg)">' 
-      + '<input id="newCharPwd" type="password" placeholder="設定密碼（雲端同步時驗證）" maxlength="60" style="width:100%;box-sizing:border-box;padding:6px 10px;border-radius:7px;border:1.5px solid var(--border);font-size:12px;font-family:sans-serif;margin-bottom:4px;background:var(--bg)">' 
-      + '<input id="newCharPwd2" type="password" placeholder="再次輸入密碼" maxlength="60" style="width:100%;box-sizing:border-box;padding:6px 10px;border-radius:7px;border:1.5px solid var(--border);font-size:12px;font-family:sans-serif;margin-bottom:8px;background:var(--bg)">' 
+      + '<input id="newCharName" placeholder="角色名稱（例：加薪的農場）" maxlength="20" style="width:100%;box-sizing:border-box;padding:6px 10px;border-radius:7px;border:1.5px solid var(--border);font-size:12px;font-family:inherit;margin-bottom:6px;background:var(--bg)">' 
+      + '<input id="newCharPwd" type="password" placeholder="設定密碼（雲端同步時驗證）" maxlength="60" style="width:100%;box-sizing:border-box;padding:6px 10px;border-radius:7px;border:1.5px solid var(--border);font-size:12px;font-family:inherit;margin-bottom:4px;background:var(--bg)">' 
+      + '<input id="newCharPwd2" type="password" placeholder="再次輸入密碼" maxlength="60" style="width:100%;box-sizing:border-box;padding:6px 10px;border-radius:7px;border:1.5px solid var(--border);font-size:12px;font-family:inherit;margin-bottom:8px;background:var(--bg)">' 
       + '<button onclick="doNewSlotSave()" style="font-size:11px;font-weight:800;padding:5px 16px;border-radius:7px;border:none;background:var(--accent);color:#fff;cursor:pointer">💾 建立並存檔</button>' 
       + '</div>';
   } else {
@@ -1792,7 +1538,7 @@ function confirmOverwriteSlot(idx) {
   content.innerHTML = '<div style="text-align:center;padding:8px 0">' 
     + '<div style="font-size:16px;margin-bottom:6px">🔐 覆蓋確認</div>' 
     + '<div style="font-size:12px;color:var(--text2);margin-bottom:14px">覆蓋「' + slot.charName + '」需輸入該角色的密碼</div>' 
-    + '<input id="overwritePwd" type="password" placeholder="輸入密碼" style="width:80%;padding:7px 12px;border-radius:8px;border:1.5px solid var(--border);font-size:13px;font-family:sans-serif;background:var(--bg);display:block;margin:0 auto 12px">' 
+    + '<input id="overwritePwd" type="password" placeholder="輸入密碼" style="width:80%;padding:7px 12px;border-radius:8px;border:1.5px solid var(--border);font-size:13px;font-family:inherit;background:var(--bg);display:block;margin:0 auto 12px">' 
     + '<div style="display:flex;gap:8px;justify-content:center">' 
     + '<button onclick="openSaveModal()" style="font-size:11px;font-weight:800;padding:5px 14px;border-radius:7px;border:1.5px solid var(--border);background:var(--surface2);color:var(--accent);cursor:pointer">← 返回</button>' 
     + '<button id="overwriteConfirmBtn" onclick="doOverwriteSlot(' + idx + ')" style="font-size:11px;font-weight:800;padding:5px 14px;border-radius:7px;border:none;background:#f59e0b;color:#fff;cursor:pointer">確認覆蓋</button>' 
@@ -2001,8 +1747,8 @@ function _renderLoadSlots(slots) {
     + '<div style="border:1.5px dashed var(--border);border-radius:10px;padding:10px 12px;margin-bottom:12px;background:var(--bg)">'
     + '<div style="font-size:11px;font-weight:700;color:var(--text2);margin-bottom:8px">🔍 找不到角色？用名稱登入</div>'
     + '<div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">'
-    + '<input id="loginByNameInput" type="text" placeholder="角色名稱" maxlength="30" style="flex:1;min-width:80px;padding:5px 10px;border-radius:7px;border:1.5px solid var(--border);font-size:12px;font-family:sans-serif;background:var(--surface2)">'
-    + '<input id="loginByNamePwd" type="password" placeholder="密碼" maxlength="60" style="flex:1;min-width:80px;padding:5px 10px;border-radius:7px;border:1.5px solid var(--border);font-size:12px;font-family:sans-serif;background:var(--surface2)">'
+    + '<input id="loginByNameInput" type="text" placeholder="角色名稱" maxlength="30" style="flex:1;min-width:80px;padding:5px 10px;border-radius:7px;border:1.5px solid var(--border);font-size:12px;font-family:inherit;background:var(--surface2)">'
+    + '<input id="loginByNamePwd" type="password" placeholder="密碼" maxlength="60" style="flex:1;min-width:80px;padding:5px 10px;border-radius:7px;border:1.5px solid var(--border);font-size:12px;font-family:inherit;background:var(--surface2)">'
     + '<button onclick="doLoginByName()" style="font-size:11px;font-weight:800;padding:5px 12px;border-radius:7px;border:none;background:var(--accent);color:#fff;cursor:pointer">登入</button>'
     + '</div>'
     + '</div>';
@@ -2021,7 +1767,7 @@ function _renderLoadSlots(slots) {
       + '<button onclick="deleteSlotConfirm(' + i + ')" title="刪除此存檔" style="font-size:10px;padding:2px 7px;border-radius:5px;border:1px solid #fca5a5;background:#fee2e2;color:#b91c1c;cursor:pointer">🗑️</button>'
       + '</div>'
       + '<div style="display:flex;gap:6px;align-items:center">'
-      + '<input id="loadPwd_' + i + '" type="password" placeholder="輸入密碼" maxlength="60" style="flex:1;padding:5px 10px;border-radius:7px;border:1.5px solid var(--border);font-size:12px;font-family:sans-serif;background:var(--bg)">'
+      + '<input id="loadPwd_' + i + '" type="password" placeholder="輸入密碼" maxlength="60" style="flex:1;padding:5px 10px;border-radius:7px;border:1.5px solid var(--border);font-size:12px;font-family:inherit;background:var(--bg)">'
       + '<button id="loadBtn_' + i + '" onclick="doLoadSlot(' + i + ')" style="font-size:11px;font-weight:800;padding:5px 12px;border-radius:7px;border:none;background:var(--accent);color:#fff;cursor:pointer">讀入</button>'
       + '</div>'
       + '</div>';
@@ -2078,7 +1824,7 @@ function deleteSlotConfirm(idx) {
   content.innerHTML = '<div style="text-align:center;padding:16px">' 
     + '<div style="font-size:16px;margin-bottom:6px">🗑️ 刪除確認</div>' 
     + '<div style="font-size:12px;color:var(--text2);margin-bottom:14px">刪除「' + slot.charName + '」？輸入密碼確認，同時刪除後端記錄，無法復原。</div>' 
-    + '<input id="deletePwd" type="password" placeholder="輸入密碼" style="width:80%;padding:7px 12px;border-radius:8px;border:1.5px solid var(--border);font-size:13px;font-family:sans-serif;background:var(--bg);display:block;margin:0 auto 12px">' 
+    + '<input id="deletePwd" type="password" placeholder="輸入密碼" style="width:80%;padding:7px 12px;border-radius:8px;border:1.5px solid var(--border);font-size:13px;font-family:inherit;background:var(--bg);display:block;margin:0 auto 12px">' 
     + '<div style="display:flex;gap:8px;justify-content:center">' 
     + '<button onclick="openLoadModal()" style="font-size:11px;font-weight:800;padding:5px 14px;border-radius:7px;border:1.5px solid var(--border);background:var(--surface2);color:var(--accent);cursor:pointer">← 返回</button>' 
     + '<button id="deleteConfirmBtn" onclick="doDeleteSlot(' + idx + ')" style="font-size:11px;font-weight:800;padding:5px 14px;border-radius:7px;border:none;background:#ef4444;color:#fff;cursor:pointer">確認刪除</button>' 
@@ -2499,27 +2245,40 @@ function computeGNN(){
   };
 }
 
+
 // ─── GRAPH CANVAS ─────────────────────────────────────────────────────────────
+// 食物網以「營養階層」分層排列：上層是掠食者，下層是生產者與棲地設施
 var graphNodes=[], graphEdges=[];
+var GRAPH_LAYERS=[
+  {min:2.5, label:'頂級掠食'},
+  {min:2,   label:'掠食者'},
+  {min:1.5, label:'雜食'},
+  {min:1,   label:'草食'},
+  {min:0.5, label:'授粉者'},
+  {min:0,   label:'生產者'},
+  {min:-99, label:'棲地'}
+];
+function graphLayerOf(tr){
+  for(var i=0;i<GRAPH_LAYERS.length;i++){ if(tr>=GRAPH_LAYERS[i].min) return i; }
+  return GRAPH_LAYERS.length-1;
+}
+function cssVar(name,fallback){
+  return getComputedStyle(document.documentElement).getPropertyValue(name).trim()||fallback;
+}
 function buildGraph(data){
-  // collect unique species types present
   var presentIds={};
   cells.forEach(function(c){if(c)presentIds[c.id]=(presentIds[c.id]||0)+1;});
   var ids=Object.keys(presentIds);
   if(ids.length===0){graphNodes=[];graphEdges=[];return;}
-  var canvas=document.getElementById('ecoCanvas');
-  var W=canvas.width, H=canvas.height;
-  var cx=W/2, cy=H/2, r=Math.min(W,H)*0.37;
-  graphNodes=ids.map(function(id,i){
-    var angle=(2*Math.PI*i/ids.length)-Math.PI/2;
+  graphNodes=ids.map(function(id){
     var item=findItem(id);
-    return{id:id,x:cx+r*Math.cos(angle),y:cy+r*Math.sin(angle),
+    var tr=item?item.tr:0;
+    return{id:id,x:0,y:0,
       emoji:item?(cells.find(function(c){return c&&c.id===id;})||{}).dEmoji||item.emoji:'❓',
       count:presentIds[id],
-      tr:item?item.tr:0,color:item?item.color:'#888',
+      tr:tr,layer:graphLayerOf(tr),color:item?item.color:'#888',
       name:item?item.name:id};
   });
-  // edges: predation / pollination / symbiosis
   graphEdges=[];
   var PRED={
     fox:['rabbit','chicken'],wolf:['sheep','deer','rabbit'],eagle:['rabbit','chicken','bird','frog'],
@@ -2530,86 +2289,116 @@ function buildGraph(data){
   var SYM={compost:['grass','flower','wheat','shrub','berry','tree'],birdhouse:['bird','owl','eagle'],
     stream:['frog','duck','carp','salmon'],rockpile:['snake'],fence:['sheep','cow','rabbit','deer']};
   ids.forEach(function(aid){
-    var preys=PRED[aid];
-    if(preys) preys.forEach(function(bid){
-      if(presentIds[bid]){graphEdges.push({a:aid,b:bid,type:'pred',color:'#ef4444'});}
-    });
-    var polls=POLL[aid];
-    if(polls) polls.forEach(function(bid){
-      if(presentIds[bid]){graphEdges.push({a:aid,b:bid,type:'poll',color:'#f59e0b'});}
-    });
-    var syms=SYM[aid];
-    if(syms) syms.forEach(function(bid){
-      if(presentIds[bid]){graphEdges.push({a:aid,b:bid,type:'sym',color:'#22c55e'});}
+    (PRED[aid]||[]).forEach(function(bid){ if(presentIds[bid]) graphEdges.push({a:aid,b:bid,type:'pred'}); });
+    (POLL[aid]||[]).forEach(function(bid){ if(presentIds[bid]) graphEdges.push({a:aid,b:bid,type:'poll'}); });
+    (SYM[aid]||[]).forEach(function(bid){ if(presentIds[bid]) graphEdges.push({a:aid,b:bid,type:'sym'}); });
+  });
+}
+
+function layoutGraph(W){
+  var layers={};
+  graphNodes.forEach(function(n){(layers[n.layer]=layers[n.layer]||[]).push(n);});
+  var keys=Object.keys(layers).map(Number).sort(function(a,b){return a-b;});
+  var rowH=W<360?62:72, top=26, gutter=W<360?46:58;
+  var H=Math.max(240, top+keys.length*rowH+8);
+  var nodeR=18;
+  keys.forEach(function(k,row){
+    var arr=layers[k];
+    var span=W-gutter-12;
+    var step=span/arr.length;
+    nodeR=Math.min(nodeR,Math.max(11,step*0.36));
+    arr.forEach(function(n,i){
+      n.x=gutter+step*(i+0.5);
+      n.y=top+row*rowH+rowH/2-6;
     });
   });
+  return {H:H,keys:keys,rowH:rowH,top:top,gutter:gutter,nodeR:nodeR};
 }
 
 function drawGraph(){
   var canvas=document.getElementById('ecoCanvas');
+  if(!canvas) return;
+  var dpr=window.devicePixelRatio||1;
+  var W=canvas.clientWidth||400;
+  var L=graphNodes.length?layoutGraph(W):{H:240};
+  var H=L.H;
+  canvas.style.height=H+'px';
+  if(canvas.width!==Math.round(W*dpr)||canvas.height!==Math.round(H*dpr)){
+    canvas.width=Math.round(W*dpr); canvas.height=Math.round(H*dpr);
+  }
   var ctx=canvas.getContext('2d');
-  var W=canvas.width,H=canvas.height;
+  ctx.setTransform(dpr,0,0,dpr,0,0);
   ctx.clearRect(0,0,W,H);
-  // background
-  ctx.fillStyle=getComputedStyle(document.documentElement).getPropertyValue('--season-bg').trim()||'#f4f2ee'; ctx.fillRect(0,0,W,H);
+
+  var font=cssVar('--font','sans-serif');
+  var cText=cssVar('--text','#172a22'), cText2=cssVar('--text2','#475a50'), cText3=cssVar('--text3','#7d8c83');
+  var cSurface=cssVar('--surface','#fff'), cBorder=cssVar('--border','#dce4d5'), cAccent=cssVar('--accent','#237a52');
+  var EDGE={pred:cssVar('--edge-pred','#c2414b'),poll:cssVar('--edge-poll','#d9971c'),sym:cssVar('--edge-sym','#3c9a5f')};
+
   if(graphNodes.length===0){
-    ctx.fillStyle='#25a08c'; ctx.font='bold 13px DM Sans,sans-serif';
-    ctx.textAlign='center'; ctx.fillText('放置生物後顯示生態關係圖',W/2,H/2);
+    ctx.fillStyle=cText3; ctx.font='500 13px '+font;
+    ctx.textAlign='center'; ctx.textBaseline='middle';
+    ctx.fillText('在草地放上生物，這裡會畫出牠們的關係',W/2,H/2-10);
+    ctx.font='400 12px '+font;
+    ctx.fillText('掠食者在上，植物在下',W/2,H/2+12);
     return;
   }
-  // edges
+
+  // layer rows + labels
+  L.keys.forEach(function(k,row){
+    var y=L.top+row*L.rowH+L.rowH/2-6;
+    ctx.strokeStyle=cBorder; ctx.lineWidth=1; ctx.setLineDash([2,4]);
+    ctx.beginPath(); ctx.moveTo(L.gutter-6,y); ctx.lineTo(W-8,y); ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.fillStyle=cText3; ctx.font='500 11px '+font;
+    ctx.textAlign='left'; ctx.textBaseline='middle';
+    ctx.fillText(GRAPH_LAYERS[k].label,6,y);
+  });
+
+  var byId={}; graphNodes.forEach(function(n){byId[n.id]=n;});
+  var R=L.nodeR;
   graphEdges.forEach(function(e){
-    var a=graphNodes.find(function(n){return n.id===e.a;});
-    var b=graphNodes.find(function(n){return n.id===e.b;});
-    if(!a||!b)return;
-    ctx.beginPath(); ctx.moveTo(a.x,a.y); ctx.lineTo(b.x,b.y);
-    ctx.strokeStyle=e.color; ctx.lineWidth=1.5; ctx.globalAlpha=0.55;
+    var a=byId[e.a], b=byId[e.b];
+    if(!a||!b) return;
+    var col=EDGE[e.type];
+    var dx=b.x-a.x, dy=b.y-a.y, len=Math.sqrt(dx*dx+dy*dy)||1;
+    var ux=dx/len, uy=dy/len;
+    // bow edges that stay within the same row so they don't run through other nodes
+    var cx=(a.x+b.x)/2, cy=(a.y+b.y)/2;
+    if(Math.abs(dy)<4){ cy-=Math.min(40,len*0.25); }
+    ctx.beginPath(); ctx.moveTo(a.x+ux*R,a.y+uy*R);
+    ctx.quadraticCurveTo(cx,cy,b.x-ux*R,b.y-uy*R);
+    ctx.strokeStyle=col; ctx.globalAlpha=e.type==='sym'?0.45:0.7; ctx.lineWidth=e.type==='pred'?1.8:1.4;
     ctx.stroke(); ctx.globalAlpha=1;
-    // arrowhead for predation
     if(e.type==='pred'){
-      var dx=b.x-a.x,dy=b.y-a.y,len=Math.sqrt(dx*dx+dy*dy);
-      var ux=dx/len,uy=dy/len;
-      var mx=(a.x+b.x)/2,my=(a.y+b.y)/2;
-      ctx.beginPath();ctx.moveTo(mx,my);
-      ctx.lineTo(mx-uy*5-ux*8,my+ux*5-uy*8);
-      ctx.lineTo(mx+uy*5-ux*8,my-ux*5-uy*8);
-      ctx.closePath();ctx.fillStyle=e.color;ctx.globalAlpha=0.7;ctx.fill();ctx.globalAlpha=1;
+      var tx=b.x-ux*(R+2), ty=b.y-uy*(R+2);
+      ctx.beginPath(); ctx.moveTo(tx,ty);
+      ctx.lineTo(tx-ux*8-uy*4.5,ty-uy*8+ux*4.5);
+      ctx.lineTo(tx-ux*8+uy*4.5,ty-uy*8-ux*4.5);
+      ctx.closePath(); ctx.fillStyle=col; ctx.fill();
     }
   });
-  // nodes
+
   graphNodes.forEach(function(n){
-    // circle bg
-    ctx.beginPath();ctx.arc(n.x,n.y,18,0,2*Math.PI);
-    ctx.fillStyle=n.color||'#25a08c';ctx.globalAlpha=0.18;ctx.fill();ctx.globalAlpha=1;
-    ctx.strokeStyle=n.color||'#25a08c';ctx.lineWidth=2;ctx.stroke();
-    // emoji
-    ctx.font='16px serif';ctx.textAlign='center';ctx.textBaseline='middle';
-    ctx.fillText(n.emoji,n.x,n.y);
-    // count badge
+    ctx.beginPath(); ctx.arc(n.x,n.y,R,0,2*Math.PI);
+    ctx.fillStyle=cSurface; ctx.fill();
+    ctx.strokeStyle=n.color||cAccent; ctx.lineWidth=2; ctx.stroke();
+    ctx.font=Math.round(R*1.05)+'px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';
+    ctx.textAlign='center'; ctx.textBaseline='middle';
+    ctx.fillText(n.emoji,n.x,n.y+1);
     if(n.count>1){
-      ctx.beginPath();ctx.arc(n.x+13,n.y-13,8,0,2*Math.PI);
-      ctx.fillStyle='#1a7f6e';ctx.fill();
-      ctx.fillStyle='#fff';ctx.font='bold 9px DM Sans,sans-serif';
-      ctx.textAlign='center';ctx.textBaseline='middle';
-      ctx.fillText(n.count,n.x+13,n.y-13);
+      var bx=n.x+R*0.78, by=n.y-R*0.78;
+      ctx.beginPath(); ctx.arc(bx,by,8,0,2*Math.PI);
+      ctx.fillStyle=cAccent; ctx.fill();
+      ctx.fillStyle='#fff'; ctx.font='700 10px '+font;
+      ctx.fillText(n.count,bx,by+0.5);
     }
-    // label
-    ctx.fillStyle=getComputedStyle(document.documentElement).getPropertyValue('--text').trim()||'#1e1c1a';ctx.font='bold 8px DM Sans,sans-serif';
-    ctx.textAlign='center';ctx.textBaseline='top';
-    ctx.fillText(n.name,n.x,n.y+20);
-  });
-  // legend
-  ctx.font='bold 9px DM Sans,sans-serif';ctx.textAlign='left';ctx.textBaseline='middle';
-  [{color:'#ef4444',label:'捕食'},{color:'#f59e0b',label:'授粉'},{color:'#22c55e',label:'共生'}].forEach(function(l,i){
-    ctx.fillStyle=l.color;ctx.fillRect(8,H-30+i*0,12,3);
-    ctx.fillStyle=getComputedStyle(document.documentElement).getPropertyValue('--text2').trim()||'#5c5752';ctx.fillText(l.label,24,H-30+i*0+1);
-  });
-  ctx.font='bold 9px DM Sans,sans-serif';ctx.textAlign='left';
-  [{color:'#ef4444',label:'捕食'},{color:'#f59e0b',label:'授粉'},{color:'#22c55e',label:'共生'}].forEach(function(l,i){
-    ctx.fillStyle=l.color;ctx.fillRect(6,H-42+i*12,14,3);
-    ctx.fillStyle='#1b3a2d';ctx.fillText(l.label,24,H-40+i*12);
+    ctx.fillStyle=cText2; ctx.font='500 11px '+font;
+    ctx.textBaseline='top';
+    ctx.fillText(n.name,n.x,n.y+R+3);
   });
 }
+window.addEventListener('resize',function(){ clearTimeout(window.__graphRz); window.__graphRz=setTimeout(drawGraph,120); });
 
 // ─── RENDER ───────────────────────────────────────────────────────────────────
 function renderLand(){
@@ -2643,7 +2432,7 @@ function renderTabs(){
     html+='<div class="tab'+(activeTab===t.k?' on':'')+'" data-k="'+t.k+'">'+t.l+'</div>';
   });
   document.getElementById('tabsEl').innerHTML=html;
-  document.querySelectorAll('.tab').forEach(function(el){
+  document.querySelectorAll('#tabsEl .tab').forEach(function(el){
     el.onclick=function(){activeTab=this.getAttribute('data-k');selShop=null;updateSelBar();renderTabs();renderShop();};
   });
 }
@@ -2683,10 +2472,12 @@ function updateSelBar(){
     bar.style.display='block';
     document.getElementById('selName').textContent=selShop.emoji+' '+selShop.name;
     document.getElementById('selCost').textContent=selShop.cost;
-    hint.textContent='點空格放置 →';
+    hint.textContent='點空格放置 '+selShop.emoji;
+    document.body.classList.add('placing');
   } else {
     bar.style.display='none';
-    hint.textContent='在右側商店選物種';
+    hint.textContent='先在商店挑一個物種';
+    document.body.classList.remove('placing');
   }
 }
 
@@ -2698,10 +2489,10 @@ function renderAchievements(d){
       unlockedAch[a.id]=true;
       toast('🏆 成就解鎖：'+a.name+'！');
     }
-    html+='<div class="ach'+(unlocked?'':' locked')+'">'
-      +'<span style="font-size:16px">'+a.emoji+'</span>'
-      +'<div><div style="font-size:10px;font-weight:800">'+a.name+'</div>'
-      +'<div style="font-size:9px;color:var(--text2)">'+a.desc+'</div></div>'
+    html+='<div class="ach'+(unlocked?' unlocked':' locked')+'" title="'+a.desc+'">'
+      +'<span class="ach-em">'+a.emoji+'</span>'
+      +'<div style="min-width:0"><div class="ach-name">'+a.name+'</div>'
+      +'<div class="ach-desc">'+a.desc+'</div></div>'
       +'</div>';
   });
   document.getElementById('achList').innerHTML=html;
@@ -2775,7 +2566,7 @@ function updateAll(){renderLand();updateHUD();document.getElementById('coinVal')
 
 // ─── INTERACTIONS ──────────────────────────────────────────────────────────────
 function clickCell(idx){
-  if(!selShop){toast('請先在右側商店選擇物種 👆');return;}
+  if(!selShop){toast('請先在商店選擇物種');return;}
   if(selShop.water&&selShop.tr>0&&!hasPond()){toast('🔒 需先購買池塘才能放水生生物！');return;}
   if(coins<selShop.cost){toast('💸 金幣不足！繼續等待收益累積');return;}
   pendingIdx=idx;
@@ -2959,15 +2750,15 @@ function renderUpgrades(){
   UPGRADES.forEach(function(u){
     var canBuy=!u.bought&&coins>=u.cost&&(!u.requires||UPGRADES.find(function(x){return x.id===u.requires;}).bought);
     var locked=u.requires&&!UPGRADES.find(function(x){return x.id===u.requires;}).bought;
-    html+='<div style="display:flex;align-items:center;gap:7px;padding:6px 8px;border-radius:9px;border:1.5px solid var(--border);background:'+(u.bought?'#d1fae5':canBuy?'#fafffe':'#f9f9f9')+'">'
-      +'<span style="font-size:18px">'+u.emoji+'</span>'
-      +'<div style="flex:1;min-width:0">'
-      +  '<div style="font-size:11px;font-weight:800;color:var(--text)">'+u.name+(locked?' 🔒':'')+'</div>'
-      +  '<div style="font-size:9px;color:var(--text2)">'+u.desc+'</div>'
+    html+='<div class="upgrade-item'+(u.bought?' bought':locked?' locked':'')+'">'
+      +'<span class="up-em">'+u.emoji+'</span>'
+      +'<div style="min-width:0">'
+      +  '<div class="up-name">'+u.name+(locked?' 🔒':'')+'</div>'
+      +  '<div class="up-desc">'+u.desc+'</div>'
       +'</div>'
       +(u.bought
-        ? '<span style="font-size:10px;font-weight:800;color:#065f46;background:#d1fae5;padding:2px 7px;border-radius:5px">已購</span>'
-        : '<button data-uid="'+u.id+'" style="font-size:10px;font-weight:800;padding:4px 8px;border-radius:7px;border:1.5px solid var(--border);background:'+(canBuy?'var(--accent)':'#e5e7eb')+';color:'+(canBuy?'#fff':'#9ca3af')+';cursor:'+(canBuy?'pointer':'not-allowed')+';font-family:sans-serif">🪙'+u.cost+'</button>')
+        ? '<span class="up-done">已購買</span>'
+        : '<button type="button" data-uid="'+u.id+'" class="up-buy'+(canBuy?' can':'')+'" title="'+(canBuy?'購買':locked?'需要先購買前置升級':'金幣不足')+'">🪙'+u.cost+'</button>')
       +'</div>';
   });
   document.getElementById('upgradeList').innerHTML=html;
@@ -3240,32 +3031,20 @@ computeGNN=function(){
 };
 
 // ─── DARK MODE ────────────────────────────────────────────────────────────────
-var darkMode=false;
+var darkMode=document.documentElement.getAttribute('data-theme')==='dark';
+function syncDarkBtn(){
+  var b=document.getElementById('darkBtn');
+  if(b) b.innerHTML=darkMode?'☀️ <span class="tl">亮色</span>':'🌙 <span class="tl">深色</span>';
+}
 function toggleDark(){
   darkMode=!darkMode;
-  var r=document.documentElement.style;
-  if(darkMode){
-    r.setProperty('--bg','#17161a');
-    r.setProperty('--surface','#1f1e22');
-    r.setProperty('--surface2','#27252a');
-    r.setProperty('--border','#363238');
-    r.setProperty('--border2','#4a464f');
-    r.setProperty('--text','#f0eee8');
-    r.setProperty('--text2','#a09a95');
-    r.setProperty('--text3','#706a65');
-    document.getElementById('darkBtn').textContent='☀️ 亮色';
-  } else {
-    r.setProperty('--bg','#f4f2ee');
-    r.setProperty('--surface','#ffffff');
-    r.setProperty('--surface2','#faf9f7');
-    r.setProperty('--border','#e4e0d8');
-    r.setProperty('--border2','#d5d0c8');
-    r.setProperty('--text','#1e1c1a');
-    r.setProperty('--text2','#5c5752');
-    r.setProperty('--text3','#9a948d');
-    document.getElementById('darkBtn').textContent='🌙 深色';
-  }
+  if(darkMode) document.documentElement.setAttribute('data-theme','dark');
+  else document.documentElement.removeAttribute('data-theme');
+  try{localStorage.setItem('ecochain_theme',darkMode?'dark':'light');}catch(e){}
+  syncDarkBtn();
+  if(typeof drawGraph==='function') drawGraph();
 }
+syncDarkBtn();
 
 // ─── ENTITY LEVEL SYSTEM ──────────────────────────────────────────────────────
 // Each placed entity accumulates XP over time, levels up to boost GPS
@@ -3338,8 +3117,8 @@ function renderMarketModal(){
       +  (owned>0?'<div style="font-size:9px;color:var(--accent2);font-weight:800">庫存：'+owned+'</div>':'')
       +'</div>'
       +'<div style="display:flex;flex-direction:column;gap:3px;align-items:flex-end">'
-      +  '<button data-mid="'+item.id+'" data-action="buy" style="font-size:10px;font-weight:800;padding:3px 9px;border-radius:7px;border:1.5px solid var(--border);background:var(--accent);color:#fff;cursor:pointer;font-family:sans-serif">買 🪙'+item.cost+'</button>'
-      +  (owned>0?'<button data-mid="'+item.id+'" data-action="use" style="font-size:10px;font-weight:800;padding:3px 9px;border-radius:7px;border:1.5px solid #6ee7b7;background:#d1fae5;color:#065f46;cursor:pointer;font-family:sans-serif">使用</button>':'')
+      +  '<button data-mid="'+item.id+'" data-action="buy" style="font-size:10px;font-weight:800;padding:3px 9px;border-radius:7px;border:1.5px solid var(--border);background:var(--accent);color:#fff;cursor:pointer;font-family:inherit">買 🪙'+item.cost+'</button>'
+      +  (owned>0?'<button data-mid="'+item.id+'" data-action="use" style="font-size:10px;font-weight:800;padding:3px 9px;border-radius:7px;border:1.5px solid #6ee7b7;background:#d1fae5;color:#065f46;cursor:pointer;font-family:inherit">使用</button>':'')
       +'</div>'
       +'</div>';
   });
@@ -3403,14 +3182,12 @@ function renderLog(){
   if(!el) return;
   var html='';
   eventLog.slice(0,15).forEach(function(e){
-    var color=e.type==='good'?'#065f46':e.type==='bad'?'#991b1b':e.type==='warn'?'#92400e':'#1b3a2d';
-    var bg=e.type==='good'?'#d1fae5':e.type==='bad'?'#fee2e2':e.type==='warn'?'#fef3c7':'var(--surface2)';
-    html+='<div style="display:flex;gap:5px;padding:4px 6px;border-radius:6px;background:'+bg+';margin-bottom:3px">'
-      +'<span style="font-size:9px;color:#888;flex-shrink:0;margin-top:1px">'+e.ts+'</span>'
-      +'<span style="font-size:10px;font-weight:700;color:'+color+'">'+e.msg+'</span>'
+    html+='<div class="log-row log-'+(e.type||'info')+'">'
+      +'<span class="log-ts">'+e.ts+'</span>'
+      +'<span class="log-msg">'+e.msg+'</span>'
       +'</div>';
   });
-  el.innerHTML=html||'<span style="font-size:10px;color:var(--text2)">尚無事件記錄...</span>';
+  el.innerHTML=html||'<span class="log-empty">還沒有事件。放下第一個生物試試看。</span>';
 }
 
 // ─── PATCH toast to also log ──────────────────────────────────────────────────
@@ -3501,7 +3278,7 @@ renderLand=function(){
       html+='<div class="cell'+pc+'" data-i="'+i+'">'
         +'<div class="cem">'+(c.dEmoji||c.emoji)+'</div>'
         +'<div class="cnm">'+c.name+'</div>'
-        +(lv?'<div style="font-size:7px;line-height:1;position:absolute;top:1px;right:2px">'+lv+'</div>':'')
+        +(lv?'<div class="clv">'+lv+'</div>':'')
         +'<div class="ctip">'+c.name+'<br>'+(ROLES[String(c.tr)]||'')+'<br>Lv.'+getLevel(entityXP[i]||0)+'</div>'
         +'</div>';
     } else {
@@ -3509,11 +3286,17 @@ renderLand=function(){
     }
   }
   g.innerHTML=html;
+  var gl=document.getElementById('gridSizeLabel');
+  if(gl) gl.textContent=gridSize+' 格';
   g.querySelectorAll('.cell').forEach(function(el){
+    el.setAttribute('role','button');
+    el.setAttribute('tabindex','0');
+    el.setAttribute('aria-label',cells[parseInt(el.getAttribute('data-i'))]?'管理 '+cells[parseInt(el.getAttribute('data-i'))].name:'空地，可放置物種');
     el.onclick=function(){
       var idx=parseInt(this.getAttribute('data-i'));
       if(cells[idx]) openRm(idx); else clickCell(idx);
     };
+    el.onkeydown=function(ev){ if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();this.click();} };
   });
 };
 
